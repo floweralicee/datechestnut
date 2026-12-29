@@ -1,196 +1,169 @@
-"""Shot 003. Reference-space blocking in cm. Y points into the set."""
+"""003 | Before the house wakes. Screen coordinates are in a 960 x 540 field."""
+import bpy as b, os, math, random
+from mathutils import Vector, Matrix
+from math import sin,cos,pi,tau,sqrt
 from pathlib import Path
-import bpy as b, math as m, random
-from mathutils import Vector
-b.ops.wm.read_factory_settings(use_empty=True)
-out=Path(__file__).parent/'build'
+here=Path(__file__).resolve().parent
+out=here/'build'
 out.mkdir(exist_ok=True)
+review=here/'renders'
+review.mkdir(exist_ok=True)
+def include(f):
+    path=here/(f+'.py')
+    exec(compile(path.read_text(),str(path),'exec'),globals())
+b.ops.wm.read_factory_settings(use_empty=True)
 s=b.context.scene
-s.unit_settings.scale_length=.01
+s.name='003 • Before the house wakes'
+s.unit_settings.scale_length=.00265
 s.render.engine='CYCLES'
-s.cycles.samples=12
-s.render.resolution_x,s.render.resolution_y=960,540
-s.render.resolution_percentage=100
+s.render.resolution_x,s.render.resolution_y=1920,1080
+s.render.resolution_percentage=int(os.getenv('SIZE','50'))
 s.render.fps=24
-s.frame_end=72
-s.world=b.data.worlds.new('Winter sky')
-s.world.color=(.055,.075,.16)
-s.view_settings.view_transform='AgX'
-random.seed(75)
+s.frame_end=1
+s.cycles.samples=int(os.getenv('SAMPLES','6'))
+s.cycles.max_bounces=2
+s.cycles.diffuse_bounces=1
+s.cycles.transparent_max_bounces=12
+s.cycles.use_denoising=True
+s.cycles.seed=75
+s.render.image_settings.color_mode='RGB'
+s.view_settings.view_transform='Standard'
+s.world=b.data.worlds.new('Winter')
+s.world.color=(.018,.022,.045)
+random.seed(1975)
+R=random.uniform
+C=sqrt(.96)
+def P(x,v,y=0):return Vector((x,y,(440-v-.2*y)/C))
 def group(name):
     global col
     col=b.data.collections.new(name)
     s.collection.children.link(col)
-def finish(n,h,bevel=0):
-    o=b.context.object
-    o.name=n
-    for c in list(o.users_collection):c.objects.unlink(o)
+    return col
+def obj(n,d):
+    o=b.data.objects.new(n,d)
     col.objects.link(o)
-    a=b.data.materials.get(h)
-    if not a:
-        a=b.data.materials.new(h)
-        a.use_nodes=True
-        rgba=tuple((int(h[i:i+2],16)/255)**2.2 for i in (0,2,4))+(1,)
-        a.diffuse_color=rgba
-        bs=a.node_tree.nodes.get('Principled BSDF')
-        bs.inputs['Base Color'].default_value=rgba
-        bs.inputs['Roughness'].default_value=.85
-        if h=='809cef':
-            bs.inputs['Emission Color'].default_value=rgba
-            bs.inputs['Emission Strength'].default_value=.87
-    o.data.materials.append(a)
+    return o
+def control(n,p,par=None):
+    o=obj(n,None)
+    o.empty_display_size=10
+    o.location=p
+    bind(o,par)
+    return o
+def bind(o,par):
+    if par:
+        b.context.view_layer.update()
+        o.parent=par
+        o.matrix_parent_inverse=par.matrix_world.inverted()
+def mesh(n,vs,fs,m,sub=0,bevel=0,smooth=True):
+    data=b.data.meshes.new(n)
+    center=sum(map(Vector,vs),Vector())/len(vs)
+    data.from_pydata([Vector(v)-center for v in vs],[],fs)
+    data.update()
+    o=obj(n,data)
+    o.location=center
+    if m:data.materials.append(mat(m) if isinstance(m,str) else m)
     if bevel:
-        mod=o.modifiers.new('Rounded edges','BEVEL')
+        mod=o.modifiers.new('Rubbed edge','BEVEL')
         mod.width=bevel
-        mod.segments=3
+        mod.segments=2
+        mod.harden_normals=True
+    if sub:
+        mod=o.modifiers.new('Sculpt cage','SUBSURF')
+        mod.levels=mod.render_levels=sub
+    if smooth:
+        for f in data.polygons:f.use_smooth=True
+    if parent:
+        o.parent=parent
+        o.matrix_parent_inverse=parent.matrix_world.inverted()
     return o
-def box(n,p,d,h):
-    b.ops.mesh.primitive_cube_add(location=p)
-    o=b.context.object
-    o.dimensions=d
-    b.ops.object.transform_apply(location=False,rotation=False,scale=True)
-    return finish(n,h,min(.7,min(d)*.12))
-def oval(n,p,d,h,angle=0):
-    b.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=16,location=p)
-    o=finish(n,h)
-    o.scale=d
-    o.rotation_euler.y=m.radians(angle)
-    for face in o.data.polygons:face.use_smooth=True
-    return o
-def rod(n,p,q,r,h):
-    v=Vector(q)-Vector(p)
-    b.ops.mesh.primitive_cylinder_add(vertices=40,radius=r,depth=v.length,location=(Vector(p)+Vector(q))/2)
-    o=finish(n,h,min(.55,r*.13))
-    o.rotation_euler=v.to_track_quat('Z','Y').to_euler()
-    return o
-def disc(n,x,y,z,r,d,h):return rod(n,(x,y,z),(x,y,z+d),r,h)
-def shape(n,points,y,w,h,edge=2):
-    # Solid profiled forms, modeled to the storyboard camera
-    mesh=b.data.meshes.new(n)
-    k=len(points)
-    verts=[(x,depth,250+(.19*-depth)-v) for depth in (y-w/2,y+w/2) for x,v in points]
-    mesh.from_pydata(verts,[],[list(range(k)),list(reversed(range(k,2*k)))]+[(i,i+k,(i+1)%k+k,(i+1)%k) for i in range(k)])
-    o=b.data.objects.new(n,mesh)
-    s.collection.objects.link(o)
-    b.context.view_layer.objects.active=o
-    b.ops.object.select_all(action='DESELECT')
-    o.select_set(True)
-    b.ops.object.mode_set(mode='EDIT')
-    b.ops.mesh.select_all(action='SELECT')
-    b.ops.mesh.normals_make_consistent(inside=False)
-    b.ops.object.mode_set(mode='OBJECT')
-    return finish(n,h,edge)
-group('01 | Set and window')
-dark='332939';wood='754335';paper='b8a288'
-box('Wall',(270,184,80),(720,6,490),'775652')
-box('Return wall',(-9,0,70),(8,400,450),'775652')
-box('Counter',(275,48,-55),(640,175,102),wood)
-box('Countertop',(275,48,-3),(640,175,6),'795647')
-box('Window',(340,175,128),(258,6,144),'809cef')
-for x in [212,245,437,468]:box('Lattice',(x,170,128),(5,6,145),dark)
-for z in [58,74,193,210]:box('Lattice',(340,170,z),(260,6,4),dark)
-for x,dx in [(212,1),(468,-1)]:
-    for z,dz in [(74,1),(193,-1)]:rod('Corner',(x,169,z+29*dz),(x+33*dx,169,z),2,dark)
-group('02 | Pasted newspaper')
-verts=[]
-faces=[]
-for i in range(11):
-    for j in range(5):
-        x=18+52*i
-        z=2+62*j
-        y=180-random.random()*2
-        box('Aged sheet',(x,y,z),(54,0.18,65),random.choice([paper,'958677','a39588','a89076']))
-        for k in range(5):
-            for t in range(32):
-                if random.random()<.12:continue
-                left=x-24+k*10
-                bottom=z-29+t*1.85
-                width=random.uniform(5,9)
-                height=1.2 if t>29 else .52
-                a=len(verts)
-                verts.extend([(left+dx,y-.16,bottom+dz) for dx,dz in [(0,0),(width,0),(width,height),(0,height)]])
-                faces.append((a,a+1,a+2,a+3))
-mesh=b.data.meshes.new('Newsprint')
-mesh.from_pydata(verts,[],faces)
-o=b.data.objects.new('Newsprint',mesh)
-s.collection.objects.link(o)
-b.context.view_layer.objects.active=o
-finish('Newspaper ink','544846')
-group('03 | Kitchen props')
-for z,r,d,h in [(0,24,82,'a33328'),(81,23,6,dark),(87,17,10,wood),(97,13,15,'a4927c')]:disc('Thermos',61,15,z,r,d,h)
-for k in range(6):
-    a=k*m.pi/3
-    oval('Floral enamel',(61+10*m.cos(a),-9,49+10*m.sin(a)),(5,1.5,6),'dfad91')
-disc('Cup',127,14,0,15,31,'dcd6c4')
-disc('Enamel lip',127,14,31,16,2,dark)
-disc('Chopstick holder',170,23,0,12,39,wood)
-for x in range(157,190,7):rod('Chopstick',(170,23,26),(x,24,random.randint(62,75)),1.4,'af723d')
-for i in range(8):oval('Pepper',(126+(-1)**i*7,146,204-i*17),(6,6,17),'a3211c',(-1)**i*27)
-disc('Stove',242,-116,-96,119,95,'684637')
-disc('Hearth',242,-116,-1,120,3,'856451')
-disc('Pot',259,-51,2,50,6,dark)
-disc('Porridge',259,-51,8,46,1,'f0c481')
-disc('Wooden lid',257,-181,2,93,9,wood)
-box('Lid handle',(257,-181,13),(27,7,6),dark)
-oval('Bowl',(516,46,14),(46,37,21),wood)
-for i in range(5):oval('Bun',(494+i*11,35+(i%2)*14,33+(i%2)*8),(13,13,13),'ddbf85')
-group('04 | Mother - volume study')
-skin='de8d5e';hair='261e29';blue='26345a';red='8c3232'
-oval('Coat',(408,-38,19),(59,42,110),blue,-12)
-oval('Collar',(380,-45,123),(32,30,15),blue,-29)
-rod('Neck',(355,-42,161),(385,-42,119),18,skin)
-shape('Shawl',[(388,108),(421,119),(448,155),(471,260),(431,243),(356,200),(338,221),(352,156)],-49,84,red,5)
-oval('Hair',(353,-35,179),(46,39,39),hair,16)
-shape('Profile',[(306,74),(349,55),(378,75),(366,106),(341,132),(332,130),(325,121),(315,118),(317,111),(309,101)],-54,43,skin,4)
-shape('Bob',[(293,77),(310,60),(336,42),(362,39),(380,54),(393,81),(402,83),(391,101),(367,111),(346,94),(316,91)],-53,55,hair,4)
-rod('Hairband',(309,-82,203),(345,-82,177),3,'101220')
-oval('Ear',(348,-79,168),(6,3,8),skin,-18)
-rod('Brow',(318,-77,160),(330,-77,165),1.5,hair)
-rod('Lid',(320,-77,156),(327,-77,158),1.2,hair)
-rod('Mouth',(328,-77,143),(334,-77,145),.8,'7c3435')
-oval('Sleeve',(361,-106,50),(25,18,29),blue,18)
-oval('Tucked arm',(370,-106,43),(32,16,17),blue,20)
-oval('Fingers',(343,-112,71),(6,4,10),skin,18)
-group('05 | Stir - rotating forearm')
-b.ops.object.empty_add(type='PLAIN_AXES',location=(352,-56,51))
-ctrl=b.context.object
-ctrl.name='Stir | elbow pivot'
-def attach(o):
-    o.parent=ctrl
-    o.matrix_parent_inverse=ctrl.matrix_world.inverted()
-attach(oval('Far sleeve',(328,-56,51),(38,15,16),blue,-8))
-attach(oval('Hand',(282,-56,54),(22,10,10),skin))
-attach(rod('Paddle',(256,-58,6),(288,-58,85),4,'bc7b45'))
-for i in range(4):attach(oval('Grip',(268+i*4,-66,55-i),(3,4,7),skin,15))
-for f in range(1,74,3):
-    a=(f-1)*m.tau/72
-    ctrl.rotation_euler=(0,.043*m.sin(a*2),.27*m.sin(a))
-    ctrl.keyframe_insert(data_path='rotation_euler',frame=f)
-s.frame_set(1)
-group('06 | Predawn')
-def light(n,p,target,power,color,size):
-    b.ops.object.light_add(type='AREA',location=p)
-    o=b.context.object
-    o.name=n
-    o.data.energy=power*10000
-    o.data.color=color
-    o.data.size=size
+def box(n,p,d,m,edge=1,rot=0):
+    x,y,z=[a/2 for a in d]
+    vs=[Vector(p)+Matrix.Rotation(rot,3,'Z')@Vector((i*x,j*y,k*z)) for k in (-1,1) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+    return mesh(n,vs,[(3,2,1,0),(4,5,6,7)]+[(i,(i+1)%4,4+(i+1)%4,4+i) for i in range(4)],m,bevel=edge,smooth=False)
+def rings(n,rows,m,sub=1,smooth=True,caps=True,flip=False):
+    k=len(rows[0])
+    end=k*(len(rows)-1)
+    fs=[(a+i,a+(i+1)%k,a+k+(i+1)%k,a+k+i) for a in range(0,end,k) for i in range(k)]
+    if caps:fs.extend([list(reversed(range(k))),list(range(end,end+k))])
+    if flip:fs=[tuple(reversed(f)) for f in fs]
+    return mesh(n,sum(rows,[]),fs,m,sub,smooth=smooth)
+def lathe(n,x,y,profile,m,k=48,sub=1,wobble=0,ys=1):
+    return rings(n,[[(x+cos(a)*r*(1+wobble*sin(5*a+z*.03)),y+ys*r*sin(a),z+wobble*r*sin(3*a+.2)) for a in [i*tau/k for i in range(k)]] for r,z in profile],m,sub)
+def ell(n,p,d,m,rot=0,k=16):
+    x,y,z=d
+    return rings(n,[[Vector(p)+Matrix.Rotation(rot,3,'Y')@Vector((x*cos(t)*cos(a),y*cos(t)*sin(a),z*sin(t))) for a in [i*tau/k for i in range(k)]] for t in [(i/10-.5)*pi for i in range(1,10)]],m,1)
+def tube(n,ps,r,m,sub=1,k=10,flat=1):
+    ps=list(map(Vector,ps))
+    rows=[]
+    side=Vector((0,1,0))
+    for j,p in enumerate(ps):
+        t=(ps[min(j+1,len(ps)-1)]-ps[max(j-1,0)]).normalized()
+        if abs(t.dot(side))>.998:side=Vector((1,0,0))
+        u=t.cross(side).normalized()
+        side=u.cross(t).normalized()
+        w=r[j] if isinstance(r,(tuple,list)) else r
+        rows.append([p+w*(u*cos(i*tau/k)+side*flat*sin(i*tau/k)) for i in range(k)])
+    return rings(n,rows,m,sub)
+def ink(n,ps,y,r,m,*args,**kw):return tube(n,[P(x,v,y) for x,v in ps],r,m,*args,**kw)
+def loft(n,sections,m,sub=2,k=28,flute=0):
+    # Top to bottom sections: screen level, left, right, depth, half thickness, crossfall.
+    rows=[]
+    for v,l,h,y,r,*slope in sections:
+        rows.append([P((l+h)/2+(h-l)*.5*cos(a),v+sum(slope)*cos(a)+flute*sin(7*a),y+r*sin(a)*(1+.018*sin(6*a))) for a in [i*tau/k for i in range(k)]])
+    return rings(n,rows,m,sub,flip=True)
+def area(n,p,target,power,colr,size):
+    d=b.data.lights.new(n,'AREA')
+    o=obj(n,d)
+    o.location=p
+    d.energy=power*6
+    d.color=colr
+    d.size=size
     o.rotation_euler=(Vector(target)-Vector(p)).to_track_quat('-Z','Y').to_euler()
-light('Sky',(287,138,162),(366,-46,125),155,(.32,.47,1),145)
-light('Stove',(254,-95,36),(325,-75,154),48,(1,.29,.067),68)
-light('Bounce',(60,-290,210),(295,65,95),100,(.4,.49,1),300)
-b.ops.object.camera_add(location=(275,-950,275))
-s.camera=cam=b.context.object
-cam.rotation_euler=(Vector((275,0,95))-cam.location).to_track_quat('-Z','Y').to_euler()
+    return o
+parent=None
+include('pigment')
+group('00   |   Photography')
+s.camera=cam=obj('003 • Profile',b.data.cameras.new('960 field'))
+center=P(480,270)
+cam.location=center+Vector((0,-C,.2))*1600
+cam.rotation_euler=(center-cam.location).to_track_quat('-Z','Y').to_euler()
 cam.data.type='ORTHO'
-cam.data.ortho_scale=550
-cam.data.clip_end=3000
+cam.data.ortho_scale=960
+cam.data.clip_end=5000
+include('kitchen')
+include('mother')
+parent=None
+lights=group('08   |   Cold glass · banked coals')
+area('Blue hour',P(570,130,180),P(604,214,-44),260000,(.30,.47,1),280)
+area('Room fill',P(460,70,-399),P(460,250),135000,(.43,.46,.86),570)
+area('Stove mouth',P(390,410,-72),P(530,259,-55),70000,(1,.31,.065),100)
+area('Fire on cheek',P(492,278,-100),P(570,215,-72),18000,(1,.33,.115),65)
+area('Embers under rim',P(352,382,-87),P(387,455,-143),35000,(1,.34,.07),90)
 for a in b.context.screen.areas:
     if a.type=='VIEW_3D':
-        a.spaces.active.region_3d.view_perspective='CAMERA'
-        a.spaces.active.shading.color_type='MATERIAL'
-        a.spaces.active.overlay.show_overlays=False
-s.render.filepath='//003.png'
-b.context.preferences.filepaths.save_version=0
-b.ops.wm.save_as_mainfile(filepath=str(out/'003.blend'))
-b.ops.render.render(write_still=True)
+        v=a.spaces.active
+        v.region_3d.view_perspective='CAMERA'
+        v.region_3d.view_camera_zoom=12
+        v.shading.color_type='MATERIAL'
+        v.overlay.show_overlays=False
+        v.clip_end=5000
+def render(path):
+    s.render.filepath=str(path)
+    b.ops.render.render(write_still=True)
+mode=os.getenv('PASS','beauty')
+if mode=='clay':
+    grey=b.data.materials.new('Slip')
+    grey.use_nodes=True
+    for o in s.objects:
+        if o.type=='MESH':o.data.materials[0]=grey
+    for l in b.data.lights:l.color=(1,1,1)
+    s.world.color=(.12,)*3
+    render(review/'clay.png')
+elif mode=='set':
+    for c in actors:c.hide_render=True
+    render(review/'kitchen.png')
+else:
+    s.render.filepath='//003.png'
+    b.context.preferences.filepaths.save_version=1
+    b.ops.wm.save_as_mainfile(filepath=str(out/'003.blend'))
+    b.ops.render.render(write_still=True)
