@@ -2,7 +2,7 @@ group('01   |   Papered wall and lattice')
 dark='post:2c2330'
 wood='wood:684337'
 box('Plaster',(465,300,156),(1200,20,685),'403646')
-box('Winter paper',P(588,157,247),(459,5,247),'pane:788fcc')
+box('Winter paper',P(588,157,247),(459,5,247),'pane:849dda')
 for x in (366,811):
     box('Jamb',P(x,159,228),(15,28,254),dark)
     box('Jamb rub',P(x+5,157,212),(2,2,243),'post:675258')
@@ -36,19 +36,28 @@ for j in range(4):
 def slab(z,m):
     vs=[(x,y,z+h) for h in (-18,0) for x,y in [(-12,-620),(928,-620),(515,178),(250,178)]]
     return mesh('Clay stove',vs,[(3,2,1,0),(4,5,6,7)]+[(i,(i+1)%4,(i+1)%4+4,i+4) for i in range(4)],m,bevel=3,smooth=False)
-slab(1,'695053')
-lathe('Recess • soot',399,1,[(148,1),(149,3),(136,6),(118,6)],'392b36',wobble=.007)
+stove=slab(1,'695053')
+def bore(o):
+    hole=lathe('Socket • tool',399,1,[(128,-65),(128,24)],None,64,0)
+    hole.hide_render=True
+    hole.display_type='WIRE'
+    mod=o.modifiers.new('Recess for ironwork','BOOLEAN')
+    mod.object=hole
+    mod.operation='DIFFERENCE'
+    hole.hide_set(True)
+for o in list(col.objects):
+    if o.name in ('Clay stove','Left ledge') or o.name.startswith(('Counter apron','Back worktop')):
+        bore(o)
+lathe('Recess • soot',399,1,[(148,1),(149,3),(136,6),(123,6),(123,-5),(145,-5)],'392b36',wobble=.007)
 lathe('Cast iron wok',399,1,[(114,-37),(122,7),(129,9),(129,13),(127,16),(120,16),(119,9),(115,5),(95,-30),(0,-48)],'iron:302532',wobble=.005)
 lathe('Millet congee',399,1,[(114,5),(118,8),(105,8.7),(73,8.2),(36,9),(3,9)],'milk:bd874c',wobble=.004)
 for i in range(50):
     a,r=R(0,tau),sqrt(R(.06,1))*110
     ell('Millet',(399+r*cos(a),1+r*sin(a),9),(R(1,4),2,1),random.choice(['milk:f9bf74','milk:b76a3b']),k=8)
-lathe('Lid • plank wood',437,-330,[(148,1),(151,2),(151,15),(147,19),(123,22),(48,27),(2,27)],'wood:583b38',wobble=.008)
-lathe('Lid • charred binding',437,-330,[(151,6),(152,7),(152,10),(151,11)],'iron:2a2230')
-for x in (-113,-59,-4,53,107):
-    r=sqrt(144**2-x*x)
-    tube('Board seam',[(437+x+.23*y,-330+y,27.5-9*(x*x+y*y)/21600) for y in [-r,-.7*r,0,.7*r,r]],1.6,'wood:2e2029')
-tube('Bridge handle',[(400,-326,25),(398,-326,37),(404,-327,41),(453,-342,42),(459,-344,40),(460,-344,24)],5,'wood:352331',flat=1.7)
+lathe('Lid • plank wood',437,-362,[(148,1),(151,2),(151,15),(147,19),(123,22),(48,27),(2,27)],'wood:583b38',wobble=.008)
+lathe('Lid • charred binding',437,-362,[(151,6),(152,7),(152,10),(151,11)],'iron:2a2230')
+# Grooves are fitted on the evaluated lid surface in accents.py.
+tube('Bridge handle',[(400,-358,25),(398,-358,37),(404,-359,41),(453,-374,42),(459,-376,40),(460,-376,24)],5,'wood:352331',flat=1.7)
 group('03   |   Household things')
 # Thermos
 tx,ty=111,-143
@@ -70,20 +79,28 @@ lathe('Enamel mug',x,y,[(22,0),(29,2),(30,6),(32,61),(31,62),(28,58),(27,6),(4,5
 lathe('Cobalt rim',x,y,[(31,57),(34,59),(34,63),(30,63),(29,59)],'enamel:272a4a')
 tube('Handle',[(195,y,50),(171,y,54),(168,y,22),(179,y,10),(196,y,14)],4,'enamel:9e99a0')
 lathe('Cup lid',x,y,[(34,61),(35,64),(31,66),(14,70),(5,70),(6,77),(2,78)],'enamel:aea9a2')
-x,y=284,124
+x,y=278,116
 lathe('Bamboo jar',x,y,[(17,0),(21,3),(22,67),(19,70),(16,68),(17,5)],'post:614032')
 for i in range(8):
     tube('Chopstick',[(x-7+2*i,y,33),(x-27+8*i+R(-2,2),y+R(-14,16),R(109,143))],2.3,random.choice(['post:9d623d','post:865039','post:bc7e49']),0,7)
-for x,y,r in [(349,211,46),(906,131,72),(365,185,31)]:
-    lathe('Stoneware',x,y,[(r*.42,0),(r*.41,6),(r*.72,9),(r,39),(r,45),(r*.92,46),(r*.89,38),(r*.68,14),(0,10)],'enamel:6f5352',wobble=.018)
+for x,y,r in [(346,177,36),(906,131,72)]:
+    lathe('Stoneware',x,y,[(r*.42,0),(r*.41,6),(r*.72,9),(r,39),(r,45),(r*.92,46),(r*.89,38),(r*.68,14),(0,10)],'enamel:64494e',wobble=.018)
     if r>40:
         for i in range(4):
-            ell('Mantou',(x+cos(i*1.6)*r*.45,y+sin(i*1.6)*r*.43,44+(i%2)*9),(r*.42,23,r*.41),'milk:b09a82',i*.42)
+            ell('Mantou',(x+cos(i*1.6)*r*.45,y+sin(i*1.6)*r*.43,44+(i%2)*9),(r*.42,23,r*.41),'milk:857a70',i*.42)
 random.seed(24)
 ink('Raffia',[(205,-50),(213,85),(209,278)],174,3,wood)
 for i in range(20):
-    x,v,y=R(194,224),-42+i*14,R(130,163)
+    x,v,y=R(199,220),-42+i*14,R(130,163)
     d=(-1)**i
     ink('Stalk',[(211,v-12),(x,v)],y,2,'post:674434',sub=0)
-    ink('Dried chilli',[(x,v-4),(x,v),(x+d*4,v+12),(x+d*15,v+31),(x+d*20,v+43),(x+d*27,v+44)],y,[2,10,10,6,3,.2],random.choice(['post:91252a','post:782331','post:ac3926']),2,8)
+    ink('Dried chilli',[(x,v-4),(x,v),(x+d*4,v+12),(x+d*15,v+31),(x+d*20,v+43),(x+d*27,v+44)],y,[2,10,10,6,3,.2],random.choice(['post:7c222a','post:65232c','post:98362b']),2,8)
 include('paper')
+for x,y,r,depth,z in [(111,-143,44,45,.45),(220,-84,34,36,.43),(346,177,26,24,.5),(278,116,25,23,.5),(906,131,38,32,.5),(437,-339,151,147,1.5)]:
+    ell('Occlusion',(x-3,y-2,z),(r,depth,.42),'iron:32253b',k=36)
+for o in list(b.data.objects):
+    if o.name.startswith(('Lid •','Bridge handle')):
+        o.location.y+=23
+        o.scale.y=.87
+for x,v in [(211,402),(222,403),(241,401),(228,457)]:
+    ink('Chipped glaze',[(x-1,v),(x,v+1),(x+2,v)],-117,[.2,1.7,.2],'iron:483336')

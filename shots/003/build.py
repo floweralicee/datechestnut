@@ -18,9 +18,10 @@ s.unit_settings.scale_length=.00265
 s.render.engine='CYCLES'
 s.render.resolution_x,s.render.resolution_y=1920,1080
 s.render.resolution_percentage=int(os.getenv('SIZE','50'))
+s.render.compositor_device='CPU'
 s.render.fps=24
 s.frame_end=1
-s.cycles.samples=int(os.getenv('SAMPLES','6'))
+s.cycles.samples=int(os.getenv('SAMPLES','12'))
 s.cycles.max_bounces=2
 s.cycles.diffuse_bounces=1
 s.cycles.transparent_max_bounces=12
@@ -132,17 +133,20 @@ cam.data.ortho_scale=960
 cam.data.clip_end=5000
 include('kitchen')
 include('mother')
+include('accents')
+include('air')
 parent=None
 lights=group('08   |   Cold glass · banked coals')
 area('Blue hour',P(570,130,174),P(604,214,-44),480000,(.30,.47,1),280)
-area('Fire on fringe',P(478,153,-93),P(541,143,-102),13500,(1,.45,.16),49)
+area('Window bounce',P(513,239,65),P(456,380,0),73000,(.50,.63,1),126)
+area('Fire on fringe',P(478,153,-93),P(541,143,-102),8700,(1,.45,.16),49)
 area('Grazing light',P(540,277,-195),P(600,306,-160),12600,(1,.46,.22),54)
-area('Window edge',P(727,112,-42),P(644,172,-119),187000,(.35,.52,1),104)
-area('Kettle rim',P(244,202,101),P(144,331,-140),87000,(.65,.63,.95),124)
-area('Room fill',P(460,70,-399),P(460,250),135000,(.43,.46,.86),570)
+area('Window edge',P(727,112,-42),P(644,172,-119),154000,(.35,.52,1),104)
+area('Kettle rim',P(244,202,101),P(144,331,-140),65500,(.56,.59,1),124)
+area('Room fill',P(460,70,-399),P(460,250),102000,(.39,.45,.92),570)
 area('Stove mouth',P(383,402,-83),P(530,259,-55),43200,(1,.36,.13),100)
-area('Fire on cheek',P(492,278,-100),P(570,215,-72),10800,(1,.43,.195),65)
-area('Embers under rim',P(343,408,-163),P(355,474,-278),93000,(1,.34,.07),90)
+area('Fire on cheek',P(492,278,-100),P(570,215,-72),8450,(1,.43,.195),65)
+area('Embers under rim',P(343,408,-163),P(355,474,-278),116000,(1,.34,.07),90)
 for a in b.context.screen.areas:
     if a.type=='VIEW_3D':
         v=a.spaces.active
@@ -159,8 +163,12 @@ if mode=='clay':
     grey=b.data.materials.new('Slip')
     grey.use_nodes=True
     for o in s.objects:
-        if o.type=='MESH':o.data.materials[0]=grey
-    for l in b.data.lights:l.color=(1,1,1)
+        if o.type=='MESH' and o.data.materials:o.data.materials[0]=grey
+        if o.name.startswith('Dab |') or o.users_collection[0].name.startswith('03c'):o.hide_render=True
+    for l in b.data.lights:
+        l.color=(1,1,1)
+        l.energy*=.29
+    s.view_settings.view_transform='AgX'
     s.world.color=(.12,)*3
     render(review/'clay.png')
 elif mode=='set':

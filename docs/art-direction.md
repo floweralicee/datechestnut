@@ -1,0 +1,28 @@
+# Art direction and continuity
+
+Study the original storyboard before the character sheets, painted concepts and v2 color script, in that order. Technical references guide implementation. Do not trace AI inconsistencies into the model. All 83 panels were reviewed for the first shot test.
+
+Keep the kitchen modest, northern Chinese and specific to 1975. Light reveals wear on the handle and cup. Use angular, broken color masses and short dry accents. Keep the strongest contrast at the profile and cooking hand. Leave quiet passages around them.
+
+## Character
+
+Preserve the young mother's short swept bob, dark headband, little turn at the nape, narrow features, warm cheek, indigo jacket and dark red wrap. The sheet establishes the hair shape and proportions. Use panel 004 to resolve the profile, ear and smile. Keep some cheek marks. A glance downward works with very little facial movement.
+
+## Continuity
+
+- 011–014 retain sleeping head directions and overlapping newspapers exactly as boarded. Check the overlap of the foreground girl's braid and pillow against the original panels.
+- Keep the three siblings visible in 078. The red date and chestnut become the focus in the porridge after the opening action.
+- The wrap passes from mother to child. Keep its shape and characteristic color easy to follow.
+
+## Light progression
+
+| Panels | Light |
+| --- | --- |
+| 001–009 | Indigo predawn, cold window, small amber hearth, no sun |
+| 010–018 | Blue hour and violet shadows |
+| 019–027 | Dusty rose and lavender at the horizon |
+| 028–036 | First soft apricot sun and long shadows |
+| 037–054 | Gold on the sleeping girl's face, cool shadows |
+| 055–063 | Warm morning and the shared wrap |
+| 064–072 | Sky fill increases |
+| 073–083 | Clear daylight, neutral ivory highlights |

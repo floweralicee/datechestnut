@@ -1,0 +1,34 @@
+# Shot 003 production pipeline
+
+The reference machine is an M4 Pro with 48 GB unified memory, 20 GPU cores and Metal. The initial volume had about 71 GiB free. Verified Blender 5.3.1 (embedded Python 3.13.13), host Python 3.14.3, Pillow 12.1.1, FFmpeg 8.1 and Git 2.39.5. The interactive device list includes CPU and Metal. The restricted background session exposes CPU only. CPU compositing avoids a failed Metal initialization. A desktop thumbnail cache warning did not affect the Blender file or the checked PNG.
+
+## Source map
+
+| File | Purpose |
+| --- | --- |
+| build.sh and shots/003/build.py | Start from factory settings, convert camera units, create mesh tools, choose render pass |
+| scripts/stock.py | Draw deterministic scalar masks for paint, wall print and mug lettering in build/maps |
+| pigment.py | Shared normal and color group plus material-family settings |
+| kitchen.py and paper.py | Construct stove, counter, vessels, lattice, individually printed and curled sheets |
+| mother.py | Subdivision cages, sweep sections, garment, facial marks and pose hierarchy |
+| accents.py | Fit strokes against evaluated surfaces and parent by hit owner |
+| air.py | Build steam, depth treatment, halation and color falloff |
+| scripts/inspect_scene.py | Inventory scenes, lighting, layers, groups and selected connections |
+| scripts/validate_assets.py | Verify packed data, frame, pot depth and projected prop gap, optionally render alternate views |
+| scripts/compare_renders.py | Create private contact sheets and grayscale checks |
+
+## Working with the shot
+
+1. Preserve the last useful scene and image together. Run commands in README.md from the repository root. The camera looks along positive Y and slightly down. P(x, v, y) holds a point at a chosen position in the 960 by 540 field as its depth changes. The world scale is 0.00265 metres per unit. It is a staging convention.
+2. Rebuild the default view first. Use the clay pass to isolate masses and the set pass to catch lines hidden by the mother. All shader masks are packed on save. The clean checkout can rebuild from source on the documented Mac without private references.
+3. Review at thumbnail and delivery size. Limited sample count introduces variance at thin translucent edges. For the still, 32 samples at 1080p took about 52 seconds with six CPU threads. Confirm cost again before any future sequence.
+4. Reopen in a fresh process for validation. During pose work the hand and paddle share an empty. Rotating the wrist alone will separate it from the cuff. Add forearm deformation before animating. The far shoulder, face details and drape follow this composition. Camera changes require another fit check. Fine paint currently follows rigid parents. Steam uses shaped translucent strips and has no animation.
+5. Stage named scripts and notes, check the index, then compare the pushed SHA with local HEAD. Never stage assets, references, caches, working scenes or footage.
+
+## Local tool check
+
+The optional MCP trial used a separate Blender process with factory preferences, a project-only add-on and the Python client from the installed package. Local evidence is in `.local/probe.log` and `.local/viewport.png`. The add-on returned 138 objects from the old file. The session was closed after inspection. The command-line build is independent of MCP, Bun and the 337 MB reference file.
+
+## Lessons from the still
+
+The eye can disappear when an extended hair tip lands on it. Check the swept fringe and brow together. Contour rings supporting a nose can leave shelves across a cheek. Smooth the lateral vertices and keep the profile fixed. Fit board seams to the actual lid surface. A vessel at the wrong depth can read as sitting in the congee. Check the counter line and contact shadow in isolation.
