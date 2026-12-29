@@ -1,0 +1,12 @@
+.DS_Store
+*.blend[0-9]*
+__pycache__/
+shots/*/build/
+.env*
+shots/*/refs/
+*.pdf
+*.png
+*.jpg
+*.blend
+*.mp4
+*.mov
