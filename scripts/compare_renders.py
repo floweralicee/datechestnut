@@ -19,5 +19,8 @@ beauty=d/'build/003.png'
 im=Image.open(beauty).convert('L')
 im.resize((320,180),Image.Resampling.LANCZOS).save(r/'thumbnail.png')
 im.resize((960,540),Image.Resampling.LANCZOS).save(r/'values.png')
-sheet('review',[('003    /    Storyboard',d/'refs/shot.jpg'),('003    /    Predawn key',d/'refs/key.png'),('01    /    Original volume study',r/'blockout.png'),('02    /    Integrated still',beauty)])
+prior=r/'still-01/003.png'
+baseline=('01    /    First still',prior) if prior.exists() else ('01    /    Original volume study',r/'blockout.png')
+if prior.exists():sheet('revision',[baseline,('02    /    Painted color shapes',beauty)],864)
+sheet('review',[('003    /    Storyboard',d/'refs/shot.jpg'),('003    /    Predawn key',d/'refs/key.png'),baseline,('02    /    Painted color shapes',beauty)])
 sheet('passes',[('01    /    Clay',r/'clay.png'),('02    /    Kitchen',r/'kitchen.png'),('03    /    Values',r/'values.png'),('04    /    Integrated still',beauty)],576)

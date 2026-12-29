@@ -101,7 +101,7 @@ def mat(code):
     g=node(t,'ShaderNodeGroup',-500,0)
     g.node_tree=pig
     for i,v in enumerate((grain,load,tilt)):g.inputs[i].default_value=v
-    g.inputs[1].default_value=load*.74
+    g.inputs[1].default_value=load*.51
     shade=node(t,'ShaderNodeVectorMath',-250,180,'Pigment')
     shade.operation='SCALE'
     shade.inputs[0].default_value=color(h)[:3]
@@ -109,19 +109,19 @@ def mat(code):
     coords=node(t,'ShaderNodeTexCoord',-1650,550)
     scale=node(t,'ShaderNodeVectorMath',-1410,550)
     scale.operation='SCALE'
-    scale.inputs['Scale'].default_value=1/345
+    scale.inputs['Scale'].default_value=1/490
     link(t,coords,'Object',scale,0)
     grainmap=bitmap(t,'fibres' if style in ('wood','hair','post') else 'marks',-1160,550)
     grainmap.projection='BOX'
     grainmap.projection_blend=.35
     link(t,scale,0,grainmap,'Vector')
     mod=mathnode(t,'SUBTRACT',-860,550,grainmap,.5)
-    mod=mathnode(t,'MULTIPLY',-650,550,mod,load*1.05)
+    mod=mathnode(t,'MULTIPLY',-650,550,mod,load*1.62)
     gain=mathnode(t,'ADD',-440,550,g,mod)
     gain=mathnode(t,'MAXIMUM',-215,550,gain,.21)
     link(t,gain,0,shade,'Scale')
     base=node(t,'ShaderNodeBsdfPrincipled',0,100)
-    base.inputs['Specular IOR Level'].default_value=.06 if style in ('enamel','iron') else .009
+    base.inputs['Specular IOR Level'].default_value=.004 if style in ('enamel','iron') else 0
     base.inputs['Roughness'].default_value=.73
     base.inputs['Emission Strength'].default_value=em
     link(t,shade,0,base,'Emission Color')

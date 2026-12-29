@@ -14,15 +14,15 @@ def texture(o,uv):
     layer=o.data.uv_layers.new(name='Printing plate')
     for l in o.data.loops:layer.data[l.index].uv=uv[l.vertex_index]
 rng=random.getstate()
-stocks=[printed(c,'press'+str(i),.92) for i,c in enumerate(['70616b','917976','826e70','786d82'])]
+stocks=[printed(c,'press'+str(i),.92) for i,c in enumerate(['71616a','957b74','88706e','746674'])]
 for row,v in enumerate([450,336,204,80,-52]):
     x=-100+R(-50,40)
     while x<994:
-        w=R(141,224)
-        h=R(190,260)
+        w=R(116,170)
+        h=R(157,222)
         y=278-row*3-R(0,2)
         drift=R(-10,13)
-        angle=R(-10,10)
+        angle=R(-8,8)
         vs=[]
         uv=[]
         fs=[]

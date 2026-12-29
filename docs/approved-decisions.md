@@ -6,7 +6,7 @@ Use a real editable 3D set, local renders and a reproducible build. Retain the b
 
 ## Awaiting approval
 
-003 Still 01 is a proposed visual direction. No visual approval, animation timing approval or delivery approval has been recorded. Approval of the frame unlocks only a small acting test at 24 fps. Review the original animatic for the actual cut length before setting timing.
+003 Still 01 was rejected. The director found it too three-dimensional and wants the look of a painted 2D film. Treat that as film-wide direction. Preserve the editable set and work in large painted shapes with selective accents. Still 02 tests this direction. No visual approval, animation timing approval or delivery approval has been recorded. Approval of the frame unlocks only a small acting test at 24 fps. Review the original animatic for the actual cut length before setting timing.
 
 ## Change log policy
 

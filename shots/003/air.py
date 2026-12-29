@@ -33,10 +33,11 @@ def vapor(n,h,amp,levels):
     d=o.data.attributes.new('Density','FLOAT','POINT')
     d.data.foreach_set('value',weights)
     o.visible_shadow=o.visible_diffuse=False
-vapor('Ember haze','ffa261',.41,[(397,443,-44,85,0),(391,425,-49,117,.68),(376,410,-48,99,.5),(395,393,-48,91,.39),(376,362,-48,76,.15),(354,326,-48,66,0)])
-vapor('Long breath','ffca93',.57,[(371,434,2,26,0),(378,414,2,38,.48),(370,392,2,24,.55),(360,381,2,13,.56),(359,366,2,11,.45),(372,352,2,15,.44),(395,336,2,19,.3),(384,312,2,19,.29),(346,294,2,31,.18),(318,282,2,48,0)])
-vapor('Curl','f9cda2',.48,[(421,435,22,31,0),(432,411,22,23,.41),(413,389,22,17,.67),(391,374,22,9,.54),(399,357,22,10,.55),(434,345,22,27,.24),(436,315,22,39,.11),(389,298,22,27,0)])
-vapor('Cold air','adbbef',.09,[(510,427,120,285,0),(519,360,120,335,.43),(545,272,120,302,.62),(595,164,120,352,.23),(586,50,120,240,0)])
+vapor('Ember haze','ffa65e',.55,[(397,443,-44,85,0),(391,425,-49,117,.68),(376,410,-48,99,.5),(395,393,-48,91,.39),(376,362,-48,76,.15),(354,326,-48,66,0)])
+vapor('Long breath','ffd6b4',.31,[(371,434,2,26,0),(378,414,2,38,.48),(370,392,2,24,.55),(363,381,2,17,.56),(357,366,2,17,.45),(366,352,2,21,.44),(392,336,2,29,.3),(360,312,2,27,.27),(321,294,2,31,.18),(318,282,2,48,0)])
+vapor('Curl','f9cda2',.19,[(421,435,22,31,0),(432,411,22,23,.41),(413,389,22,17,.67),(391,374,22,9,.54),(399,357,22,10,.55),(434,345,22,27,.24),(436,315,22,39,.11),(389,298,22,27,0)])
+vapor('Cold air','aebce7',.12,[(510,427,120,285,0),(519,360,120,335,.43),(545,272,120,302,.62),(595,164,120,352,.23),(586,50,120,240,0)])
+vapor('Hearth glow','ff9846',.24,[(427,475,-52,172,0),(403,441,-63,183,.42),(402,388,-52,126,.34),(420,350,-58,156,.16),(422,293,-52,106,0)])
 def finish():
     s.view_layers[0].use_pass_z=True
     t=b.data.node_groups.new('003  •  Indigo print','CompositorNodeTree')
@@ -49,8 +50,8 @@ def finish():
     depth=node(t,'ShaderNodeMapRange',-550,500,'Protect profile and fingers')
     depth.inputs[1].default_value=1530
     depth.inputs[2].default_value=1850
-    depth.inputs[3].default_value=.12
-    depth.inputs[4].default_value=.46
+    depth.inputs[3].default_value=.045
+    depth.inputs[4].default_value=.29
     link(t,layer,'Depth',depth,0)
     mix=node(t,'ShaderNodeMix',-255,230,'Near and far')
     mix.data_type='RGBA'
@@ -59,7 +60,7 @@ def finish():
     link(t,kw,0,mix,7)
     glow=node(t,'CompositorNodeGlare',-25,230,'Warm halation')
     glow.inputs['Type'].default_value='Fog Glow'
-    glow.inputs['Strength'].default_value=.27
+    glow.inputs['Strength'].default_value=.17
     glow.inputs['Threshold'].default_value=.32
     glow.inputs['Size'].default_value=.68
     link(t,mix,2,glow,'Image')

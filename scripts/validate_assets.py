@@ -4,7 +4,7 @@ from mathutils import Vector,Matrix
 from bpy_extras.object_utils import world_to_camera_view as project
 from pathlib import Path
 s=b.context.scene
-review=Path(b.data.filepath).resolve().parents[1]/'renders'
+review=Path(__file__).resolve().parents[1]/'shots/003/renders'
 review.mkdir(exist_ok=True)
 assert not b.data.libraries
 assert all(i.packed_file for i in b.data.images if i.source=='FILE' and i.users)
@@ -25,7 +25,8 @@ print('Chopstick clearance in 960 field',gap)
 assert gap>10
 tip=min(points('Stirring paddle'),key=lambda p:p.z)
 print('Blade tip',tuple(tip))
-assert -45<tip.z<8 and (tip.x-399)**2+(tip.y-1)**2<100**2
+dish=b.data.objects['Millet congee']
+assert -45<tip.z<8 and (tip.x-dish.location.x)**2+(tip.y-dish.location.y)**2<(dish.dimensions.x*.42)**2
 assert b.data.objects['Thumb pad'].parent==b.data.objects['Stirring paddle'].parent
 if os.getenv('ANGLES'):
     s.render.use_compositing=False

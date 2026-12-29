@@ -8,6 +8,8 @@ The reference machine is an M4 Pro with 48 GB unified memory, 20 GPU cores and M
 | --- | --- |
 | build.sh and shots/003/build.py | Start from factory settings, convert camera units, create mesh tools, choose render pass |
 | scripts/stock.py | Draw deterministic scalar masks for paint, wall print and mug lettering in build/maps |
+| scripts/washes.py and gouache.py | Author color blocks and hatching per material, then bind them as packed UV textures on the model |
+| bristles.py | Anchor short edge marks to specific mesh owners using the rest-pose silhouette |
 | pigment.py | Shared normal and color group plus material-family settings |
 | kitchen.py and paper.py | Construct stove, counter, vessels, lattice, individually printed and curled sheets |
 | mother.py | Subdivision cages, sweep sections, garment, facial marks and pose hierarchy |
@@ -21,13 +23,19 @@ The reference machine is an M4 Pro with 48 GB unified memory, 20 GPU cores and M
 
 1. Preserve the last useful scene and image together. Run commands in README.md from the repository root. The camera looks along positive Y and slightly down. P(x, v, y) holds a point at a chosen position in the 960 by 540 field as its depth changes. The world scale is 0.00265 metres per unit. It is a staging convention.
 2. Rebuild the default view first. Use the clay pass to isolate masses and the set pass to catch lines hidden by the mother. All shader masks are packed on save. The clean checkout can rebuild from source on the documented Mac without private references.
-3. Review at thumbnail and delivery size. Limited sample count introduces variance at thin translucent edges. For the still, 32 samples at 1080p took about 52 seconds with six CPU threads. Confirm cost again before any future sequence.
+3. Review at thumbnail and delivery size. Limited sample count introduces variance at thin translucent edges. For Still 01, 32 samples at 1080p took about 52 seconds with six CPU threads. Confirm cost again before any future sequence.
 4. Reopen in a fresh process for validation. During pose work the hand and paddle share an empty. Rotating the wrist alone will separate it from the cuff. Add forearm deformation before animating. The far shoulder, face details and drape follow this composition. Camera changes require another fit check. Fine paint currently follows rigid parents. Steam uses shaped translucent strips and has no animation.
 5. Stage named scripts and notes, check the index, then compare the pushed SHA with local HEAD. Never stage assets, references, caches, working scenes or footage.
 
 ## Local tool check
 
 The optional MCP trial used a separate Blender process with factory preferences, a project-only add-on and the Python client from the installed package. Local evidence is in `.local/probe.log` and `.local/viewport.png`. The add-on returned 138 objects from the old file. The session was closed after inspection. The command-line build is independent of MCP, Bun and the 337 MB reference file.
+
+## Still 02 paint workflow
+
+Edit each color patch in scripts/washes.py in its named local region. Texture UVs are created in gouache.py from undeformed vertices before the final head tilt. The masks are attached to individual surfaces and require no live camera projection. Align the hand painted planes with a changed rest pose before building strokes. The grip and surrounding sleeve have separate maps. The ink plate on the mug uses a second, cylindrical UV set.
+
+Change edge color, width, spacing and angle in bristles.py. The ray casts happen once during construction. The resulting ribbons use a color attribute for opacity and pigment. Soft edges and camera-facing strips are composition-specific. Inspect 100% crops and the grayscale thumbnail for highlights that suggest shiny plastic. Keep each version in a separate ignored review folder.
 
 ## Lessons from the still
 
