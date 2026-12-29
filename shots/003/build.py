@@ -103,7 +103,7 @@ def tube(n,ps,r,m,sub=1,k=10,flat=1):
         side=u.cross(t).normalized()
         w=r[j] if isinstance(r,(tuple,list)) else r
         rows.append([p+w*(u*cos(i*tau/k)+side*flat*sin(i*tau/k)) for i in range(k)])
-    return rings(n,rows,m,sub)
+    return rings(n,rows,m,sub,flip=True)
 def ink(n,ps,y,r,m,*args,**kw):return tube(n,[P(x,v,y) for x,v in ps],r,m,*args,**kw)
 def loft(n,sections,m,sub=2,k=28,flute=0):
     # Top to bottom sections: screen level, left, right, depth, half thickness, crossfall.
@@ -134,11 +134,15 @@ include('kitchen')
 include('mother')
 parent=None
 lights=group('08   |   Cold glass · banked coals')
-area('Blue hour',P(570,130,180),P(604,214,-44),260000,(.30,.47,1),280)
+area('Blue hour',P(570,130,174),P(604,214,-44),480000,(.30,.47,1),280)
+area('Fire on fringe',P(478,153,-93),P(541,143,-102),13500,(1,.45,.16),49)
+area('Grazing light',P(540,277,-195),P(600,306,-160),12600,(1,.46,.22),54)
+area('Window edge',P(727,112,-42),P(644,172,-119),187000,(.35,.52,1),104)
+area('Kettle rim',P(244,202,101),P(144,331,-140),87000,(.65,.63,.95),124)
 area('Room fill',P(460,70,-399),P(460,250),135000,(.43,.46,.86),570)
-area('Stove mouth',P(390,410,-72),P(530,259,-55),70000,(1,.31,.065),100)
-area('Fire on cheek',P(492,278,-100),P(570,215,-72),18000,(1,.33,.115),65)
-area('Embers under rim',P(352,382,-87),P(387,455,-143),35000,(1,.34,.07),90)
+area('Stove mouth',P(383,402,-83),P(530,259,-55),43200,(1,.36,.13),100)
+area('Fire on cheek',P(492,278,-100),P(570,215,-72),10800,(1,.43,.195),65)
+area('Embers under rim',P(343,408,-163),P(355,474,-278),93000,(1,.34,.07),90)
 for a in b.context.screen.areas:
     if a.type=='VIEW_3D':
         v=a.spaces.active

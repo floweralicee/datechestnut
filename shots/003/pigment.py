@@ -79,9 +79,15 @@ styles={
 'enamel':((.12,.16,.09),.31,.13,.18,1),
 'iron':((.09,.18,.24),.45,.26,.13,.92),
 'milk':((.09,.17,.23),.34,.11,.24,.82),
-'pane':((.061,.16,.084),.25,.08,1,0),
+'pane':((.061,.16,.084),.155,.08,1,0),
 'line':((.17,.17,.2),.21,.12,.65,.65),
 'lit':((.17,.17,.2),.26,.1,1,.35)}
+def bitmap(t,id,x,y):
+    img=node(t,'ShaderNodeTexImage',x,y,id)
+    img.image=b.data.images.load(str(out/'maps'/(id+'.png')),check_existing=True)
+    img.image.colorspace_settings.name='Non-Color'
+    if not img.image.packed_file:img.image.pack()
+    return img
 def mat(code):
     if ':' in code:style,h=code.split(':')
     else:style,h='earth',code
@@ -95,10 +101,25 @@ def mat(code):
     g=node(t,'ShaderNodeGroup',-500,0)
     g.node_tree=pig
     for i,v in enumerate((grain,load,tilt)):g.inputs[i].default_value=v
+    g.inputs[1].default_value=load*.74
     shade=node(t,'ShaderNodeVectorMath',-250,180,'Pigment')
     shade.operation='SCALE'
     shade.inputs[0].default_value=color(h)[:3]
-    link(t,g,0,shade,'Scale')
+    # Local dry strokes on each principal plane, never screen-space.
+    coords=node(t,'ShaderNodeTexCoord',-1650,550)
+    scale=node(t,'ShaderNodeVectorMath',-1410,550)
+    scale.operation='SCALE'
+    scale.inputs['Scale'].default_value=1/345
+    link(t,coords,'Object',scale,0)
+    grainmap=bitmap(t,'fibres' if style in ('wood','hair','post') else 'marks',-1160,550)
+    grainmap.projection='BOX'
+    grainmap.projection_blend=.35
+    link(t,scale,0,grainmap,'Vector')
+    mod=mathnode(t,'SUBTRACT',-860,550,grainmap,.5)
+    mod=mathnode(t,'MULTIPLY',-650,550,mod,load*1.05)
+    gain=mathnode(t,'ADD',-440,550,g,mod)
+    gain=mathnode(t,'MAXIMUM',-215,550,gain,.21)
+    link(t,gain,0,shade,'Scale')
     base=node(t,'ShaderNodeBsdfPrincipled',0,100)
     base.inputs['Specular IOR Level'].default_value=.06 if style in ('enamel','iron') else .009
     base.inputs['Roughness'].default_value=.73
