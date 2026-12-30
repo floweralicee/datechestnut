@@ -11,14 +11,14 @@ for v in (36,279):
 box('Sill',P(586,286,211),(478,59,9),'wood:4e3d44')
 for f in (1,-1):
     for h in (1,-1):
-        def A(x,v):return (x if f==1 else 1177-x,v if h==1 else 315-v)
-        for pts in [[(373,107),(425,107),(425,43)],[(425,107),(460,60),(460,43)],[(374,76),(394,75),(405,64),(402,43)]]:
+        def A(x,v):return (x if f==1 else 1177-x,v if h==1 else (248 if v==82 else 315-v))
+        for pts in [[(373,107),(425,107),(425,43)],[(425,107),(460,82),(460,43)],[(374,76),(394,75),(405,64),(402,43)]]:
             ink('Mortise', [A(*p) for p in pts],235,3,'pane:545e83',sub=0,k=6)
         for pts in [[(374,87),(401,89),(418,65),(413,43)],[(394,75),(390,62),(382,62),(382,71),(395,67),(395,55),(403,57),(398,65)]]:
             ink('Old fretwork',[A(*p) for p in pts],234,1.55,'pane:556282',sub=2)
     x=425 if f==1 else 752
     ink('Lattice',[(x,107),(x,208)],235,2.6,'pane:525b7c',sub=0)
-for v in (60,255):
+for v in (82,248):
     ink('Crosspiece',[(460,v),(717,v)],235,2.4,'pane:535e81',sub=0)
 ink('Diagonal brace',[(-36,67),(61,120),(206,198)],216,7.2,'wood:44313c',0,6)
 ink('Rubbed sill edge',[(-32,62),(61,115),(206,193)],209,1.3,'wood:75584d',0,6)
@@ -63,14 +63,14 @@ for i in range(42):
 lathe('Lid • plank wood',437,-362,[(148,1),(151,2),(151,15),(147,19),(123,22),(48,27),(2,27)],'wood:583b38',wobble=.008)
 lathe('Lid • charred binding',437,-362,[(151,6),(152,7),(152,10),(151,11)],'iron:2a2230')
 # Grooves are fitted on the evaluated lid surface in accents.py.
-tube('Bridge handle',[(400,-358,25),(398,-358,37),(404,-359,41),(453,-374,42),(459,-376,40),(460,-376,24)],5,'wood:352331',flat=1.7)
+tube('Bridge handle',[(400,-358,25),(398,-358,34),(404,-359,36),(453,-374,37),(459,-376,35),(460,-376,24)],5,'wood:352331',flat=1.7)
 group('03   |   Household things')
 # Thermos
 tx,ty=111,-90
 lathe('Vacuum flask',tx,ty,[(35,0),(42,2),(44,7),(44,146),(43,155),(28,168),(25,174),(25,184)],'enamel:7a3033',wobble=.006)
 for z,r,h in [(1,44,9),(148,45,6),(168,28,6),(175,25,22)]:
     lathe('Rolled edge',tx,ty,[(r-1,z),(r+1,z+1),(r,z+h),(r-3,z+h+1)],'iron:777078' if z>=168 else 'iron:382834')
-tube('Bail',[(73,ty-25,149),(88,ty-54,129),(151,ty-58,79),(174,ty-29,77),(154,ty+1,145)],2.5,'iron:302635')
+tube('Bail',[(107,ty-46,149),(133,ty-54,122),(186,ty-44,97),(211,ty-19,102),(155,ty+1,145)],2.5,'iron:302635')
 for x,z,r in [(99,92,18),(127,53,13),(91,49,7)]:
     for j in range(6):
         a=j*pi/3+.26
@@ -94,6 +94,12 @@ for x,y,r in [(358,166,33),(906,131,72)]:
     if r>40:
         for i in range(4):
             ell('Mantou',(x+cos(i*1.6)*r*.45,y+sin(i*1.6)*r*.43,44+(i%2)*9),(r*.42,23,r*.41),'milk:857a70',i*.42)
+# Two bowls left to drain behind the upright bowl, as in panel 003.
+for j in range(2):
+    drain=lathe('Draining bowl',294+j*26,202+j*13,[(12,0),(15,2),(14,7),(23,10),(32,32),(31,35),(29,35),(26,26),(20,14),(0,10)],'enamel:524149')
+    drain.rotation_euler=(.65,-1.01+.22*j,.2)
+    b.context.view_layer.update()
+    drain.location.z+=-19-min((drain.matrix_world@v.co).z for v in drain.data.vertices)
 random.seed(24)
 ink('Raffia',[(205,-50),(213,85),(209,278)],174,3,wood)
 for i in range(20):

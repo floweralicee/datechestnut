@@ -1,14 +1,14 @@
 # Art direction and continuity
 
-Study the original storyboard before the character sheets, painted concepts and v2 color script, in that order. Technical references guide implementation. Do not trace AI inconsistencies into the model. All 83 panels were reviewed for the first shot test.
+The original storyboard determines pose, anatomy, silhouette, facial visibility, composition and set layout. Use the adjacent boards to resolve ambiguities. Character sheets support identity where compatible. Use the painted concepts and the v2 color key for color only. Technical references guide implementation. Do not trace AI inconsistencies into the model. All 83 panels were reviewed for the first shot test.
 
-The director rejected 003 Still 01 because it still looked too three-dimensional. Check the image first as a 2D painting. Keep light and shadow in large, designed color shapes, including on fingers, hair and fabric. Avoid glossy contour lines and smoothly modeled highlights. A textured surface alone does not resolve overly rounded shading. Compare new work to the original painted concept and the board in addition to Still 02, which awaits review.
+The director rejected 003 Still 01 because it still looked too three-dimensional. Check the image first as a 2D painting. Keep light and shadow in large, designed color shapes, including on fingers, hair and fabric. Avoid glossy contour lines and smoothly modeled highlights. A textured surface alone does not resolve overly rounded shading. Review neutral shapes against the board before judging color in the lit render. Use the overlay to find errors in placement, then inspect the actual model from other angles.
 
 Keep the kitchen modest, northern Chinese and specific to 1975. Light reveals wear on the handle and cup. Use angular, broken color masses and short dry accents. Keep the strongest contrast at the profile and cooking hand. Leave quiet passages around them.
 
 ## Character
 
-Preserve the young mother's short swept bob, dark headband, little turn at the nape, narrow features, warm cheek, indigo jacket and dark red wrap. The sheet establishes the hair shape and proportions. Use panel 004 to resolve the profile, ear and smile. Keep some cheek marks. A glance downward works with very little facial movement.
+Preserve the young mother's short swept bob, dark headband, little turn at the nape, narrow features, warm cheek, indigo jacket and dark red wrap. Panel 003 establishes the downward angle, the compact gesture and the sweep of hair across the eyes. Panel 004 clarifies the fringe, ear, cheek marks and smile. Keep the sight line to the pot legible through the tilt of the head.
 
 ## Continuity
 

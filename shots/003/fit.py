@@ -13,8 +13,8 @@ def tension():
     pull=wrap.shape_key_add(name='Pinch • tension')
     for point in pull.data:
         p=wrap.matrix_world@point.co
-        x=p.x-590
-        v=440-C*p.z-.2*p.y-325
+        x=p.x-603
+        v=440-C*p.z-.2*p.y-346
         if x<=9 or p.y>-143:continue
         r=math.hypot(x,v)
         t=math.atan2(v,x)
@@ -42,9 +42,9 @@ def pinch():
     tree=evaluated_surface(wrap)
     for v in left_hand.data.vertices:
         p=left_hand.matrix_world@v.co
-        if p.x<580 or p.y>-130:continue
+        if p.x<590 or p.y>-116:continue
         q=tree.ray_cast(Vector((p.x,-250,p.z)),Vector((0,1,0)))[0]
-        if q and q.y<-115:
+        if q and -146<q.y<-104:
             v.co.y-=max(0,p.y-q.y+.4)
     left_hand.data.update()
 pinch()
@@ -54,13 +54,22 @@ def pad():
     tree=evaluated_surface(b.data.objects['Selvedge'])
     for v in left_hand.data.vertices:
         p=left_hand.matrix_world@v.co
-        if p.y<-125:continue
+        if p.y<-111:continue
         q,n,_,d=tree.find_nearest(p)
         if d<10:
-            t=min(1,(10-d)/6)*min(1,(p.y+125)/2)
+            t=min(1,(10-d)/6)*min(1,(p.y+111)/3)
             v.co+=(q+n*.18-p)*t*t*(3-2*t)
     left_hand.data.update()
 pad()
+def inside():
+    tree=evaluated_surface(wrap)
+    for v in left_hand.data.vertices:
+        p=left_hand.matrix_world@v.co
+        if p.x<593 or p.y<-115:continue
+        q=tree.ray_cast(Vector((p.x,-80,p.z)),Vector((0,-1,0)))[0]
+        if q and q.y>-118:v.co.y+=max(0,q.y+.44-p.y)
+    left_hand.data.update()
+inside()
 def placket():
     tree=evaluated_surface(b.data.objects['Cotton jacket'])
     def at(v,y):

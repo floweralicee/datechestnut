@@ -26,7 +26,10 @@ assert gap>10
 tip=min(points('Stirring paddle'),key=lambda p:p.z)
 print('Blade tip',tuple(tip))
 dish=b.data.objects['Millet congee']
-assert -45<tip.z<8 and (tip.x-dish.location.x)**2+(tip.y-dish.location.y)**2<(dish.dimensions.x*.42)**2
+rim=max(p.z for p in points('Millet congee'))
+bottom=min(p.z for p in points('Cast iron wok'))
+assert bottom<tip.z<rim
+assert ((tip.x-dish.location.x)/dish.dimensions.x)**2+((tip.y-dish.location.y)/dish.dimensions.y)**2<.42**2
 from mathutils.bvhtree import BVHTree
 def surface(name):
     ob=b.data.objects[name].evaluated_get(deps)
@@ -54,6 +57,13 @@ for stem in ('UpperArm','Forearm'):
     lengths=[rig.data.bones[stem+'.'+side].length for side in 'RL']
     print(stem,lengths)
     assert abs(lengths[0]-lengths[1])<.001
+# Measure bends in a shared space. Bone-local vectors have different bases.
+from math import degrees
+for side in 'RL':
+    forearm=rig.data.bones['Forearm.'+side]
+    hand=rig.data.bones['Hand.'+side]
+    bend=degrees((forearm.tail_local-forearm.head_local).angle(hand.tail_local-hand.head_local))
+    print('Rest wrist bend',side,round(bend,1))
 # Exercise individual controls in memory only. Restore the rest pose before all renders.
 def test_joint(bone,parts):
     pb=rig.pose.bones[bone]

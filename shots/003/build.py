@@ -137,11 +137,9 @@ include('gouache')
 include('accents')
 include('bristles')
 include('rig')
-# Set the final acting angle after fitting marks to the head.
-head.rotation_euler.y=math.radians(-8.5)
-head.location+=Vector((-4,0,5))
-head.scale=(.965,)*3
+# Author the head directly in the panel's bowed pose.
 include('air')
+include('staging')
 parent=None
 lights=group('08   |   Cold glass · banked coals')
 area('Blue hour',P(570,130,174),P(604,214,-44),280000,(.30,.47,1),280)

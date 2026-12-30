@@ -4,9 +4,15 @@
 
 Use a real editable 3D set, local renders and a reproducible build. Retain the board's staging and use the color script to guide lighting. Preserve the source and earlier versions. Keep GitHub limited to scripts, technical documentation and project notes.
 
+## Director feedback
+
+- Still 01 looked too three-dimensional. Preserve the editable set and use broad painted shapes with selective accents throughout the film.
+- Still 02 improved the painted read. The director flagged the anatomy, hand placement and simplicity of the model. In 003 her right hand stirs while her left gathers the shawl at her chest. See the local renders/still-03/hands.jpg.
+- Still 03 followed the painted concept too closely. Use the storyboard for staging, human anatomy and silhouette across the film. Restrict the concept art and color script to color. Still 04 matches the pose and set to panel 003. Panel 004 clarifies the fringe over the eyes. See the local renders/still-04/staging.jpg.
+
 ## Awaiting approval
 
-003 Still 01 was rejected. The director found it too three-dimensional and wants the look of a painted 2D film. Treat that as film-wide direction. Preserve the editable set and work in large painted shapes with selective accents. Still 02 improved the painted read. The director flagged the anatomy, hand placement and simplicity of the model. For 003 the director confirmed that her right hand stirs while her left gathers the shawl at her chest. Still 03 keeps this action and tests the revised anatomy. See the local renders/still-03/hands.jpg. No visual approval, animation timing approval or delivery approval has been recorded. Approval of the frame unlocks only a small acting test at 24 fps. Review the original animatic for the actual cut length before setting timing.
+Still 04 awaits visual review. Approval of the frame unlocks only a small acting test at 24 fps. Review the original animatic for the cut length before setting timing. Final rendering requires separate approval.
 
 ## Change log policy
 

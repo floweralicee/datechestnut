@@ -19,10 +19,10 @@ beauty=d/'build/003.png'
 im=Image.open(beauty).convert('L')
 im.resize((320,180),Image.Resampling.LANCZOS).save(r/'thumbnail.png')
 im.resize((960,540),Image.Resampling.LANCZOS).save(r/'values.png')
-prior=r/'still-02/003.png'
-baseline=('02    /    Painted study',prior) if prior.exists() else ('01    /    Original volume study',r/'blockout.png')
-if prior.exists():sheet('revision',[baseline,('03    /    Hands and posture',beauty)],864)
-sheet('review',[('003    /    Storyboard',d/'refs/shot.jpg'),('003    /    Predawn key',d/'refs/key.png'),baseline,('03    /    Hands and posture',beauty)])
+prior=r/'still-03/003.png'
+baseline=('03    /    Previous pose',prior) if prior.exists() else ('01    /    Original volume study',r/'blockout.png')
+if prior.exists():sheet('revision',[baseline,('04    /    Storyboard pose',beauty)],864)
+sheet('review',[('003    /    Storyboard',d/'refs/shot.jpg'),('003    /    Color reference only',d/'refs/key.png'),baseline,('04    /    Storyboard pose',beauty)])
 sheet('passes',[('01    /    Clay',r/'clay.png'),('02    /    Kitchen',r/'kitchen.png'),('03    /    Values',r/'values.png'),('04    /    Integrated still',beauty)],576)
 # Matched neutral renders for each pose, separate from the beauty comparison.
 pose=d/'build/pose'
@@ -30,7 +30,7 @@ previous=prior.parent/'pose'
 if (previous/'wrap.png').exists() and (pose/'wrap.png').exists():
     detail=Image.new('RGB',(1300,1015),'#141321')
     draw=ImageDraw.Draw(detail)
-    for j,(head,folder) in enumerate([('02    /    Previous pose',previous),('03    /    Revised pose',pose)]):
+    for j,(head,folder) in enumerate([('03    /    Previous pose',previous),('04    /    Revised pose',pose)]):
         x=20+j*640
         draw.text((x,14),head,font=f,fill='#f2ded1')
         for k,(name,box) in enumerate([('side',(0,100,700,523)),('grip',(76,100,572,452)),('wrap',(36,85,532,437))]):

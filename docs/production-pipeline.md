@@ -21,6 +21,8 @@ The reference machine is an M4 Pro with 48 GB unified memory, 20 GPU cores and M
 | scripts/inspect_scene.py | Inventory scenes, lighting, layers, groups and selected connections |
 | scripts/validate_assets.py | Verify packed data, frame, pot depth and projected prop gap, optionally render alternate views |
 | scripts/compare_renders.py | Create private contact sheets and grayscale checks |
+| staging.py | Position set pieces in world space after the UV and brush bind |
+| scripts/board_check.py | Compare an earlier and current pose with private storyboard contours |
 
 ## Working with the shot
 
@@ -36,7 +38,7 @@ The optional MCP trial used a separate Blender process with factory preferences,
 
 ## Still 02 paint workflow
 
-Edit each color patch in scripts/washes.py in its named local region. Texture UVs are created in gouache.py from undeformed vertices before the final head tilt. The masks are attached to individual surfaces and require no live camera projection. Align the hand painted planes with a changed rest pose before building strokes. The grip and surrounding sleeve have separate maps. The ink plate on the mug uses a second, cylindrical UV set.
+Edit each color patch in scripts/washes.py in its named local region. Texture UVs are created in gouache.py from undeformed vertices in the authored rest pose. The masks are attached to individual surfaces and require no live camera projection. Align the hand painted planes with a changed rest pose before building strokes. The grip and surrounding sleeve have separate maps. The ink plate on the mug uses a second, cylindrical UV set.
 
 Change edge color, width, spacing and angle in bristles.py. The ray casts happen once during construction. The resulting ribbons use a color attribute for opacity and pigment. Soft edges and camera-facing strips are composition-specific. Inspect 100% crops and the grayscale thumbnail for highlights that suggest shiny plastic. Keep each version in a separate ignored review folder.
 
@@ -45,6 +47,12 @@ Change edge color, width, spacing and angle in bristles.py. The ray casts happen
 Run study_pose.py on the packed scene. It writes six diagnostic images under pose beside the Blender file. The script hides the kitchen and reassigns materials in memory. Use a fresh process to validate. The neutral hands and cloth reveal intersections that painted colors can conceal. The check in validate_assets.py measures mesh clearance and exercises the controls on a temporary pose in memory. It creates no keyframes.
 
 The starting joint coordinates live in arms.py. The elbow guide selects a bend direction while the shoulder and wrist determine reach. The right hand is built in paddle coordinates. The left closes around the leading pleat. Fit the hand to the evaluated prop before binding. In the rig, the first three bones per side form the arm and wrist chain. Each digit has three more. Weights are provisional for the closed pose. Visible folds near the grip have a Pinch • tension shape key on the shawl. Cloth contact is fitted at rest and will need adjustment if the wrist moves.
+
+## Still 04 storyboard comparison
+
+Judge the staging on a neutral render. The master reference is panel 003. Read the next panel for the hairline and expression. Color concepts supply palette only. The head is modeled in its bowed rest pose, so the head pivot is neutral. The wrist bend report uses vectors measured in the same armature space for both bones. The upper arms are 141 units long and the forearms 112. Normalize the elbow reach in model space, then adjust the cloth to follow it.
+
+Run scripts/board_check.py locally after a beauty build. Its turquoise lines show the board's dark contours in the native aspect ratio over each render. Compare crown, fringe, nose, chin, elbow, shaft, rim and lid. No contours are imported to Blender or used for shading. The script reads the private board and previous still and writes only to the ignored renders folder.
 
 ## Lessons from the still
 
