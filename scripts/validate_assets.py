@@ -27,7 +27,54 @@ tip=min(points('Stirring paddle'),key=lambda p:p.z)
 print('Blade tip',tuple(tip))
 dish=b.data.objects['Millet congee']
 assert -45<tip.z<8 and (tip.x-dish.location.x)**2+(tip.y-dish.location.y)**2<(dish.dimensions.x*.42)**2
-assert b.data.objects['Thumb pad'].parent==b.data.objects['Stirring paddle'].parent
+from mathutils.bvhtree import BVHTree
+def surface(name):
+    ob=b.data.objects[name].evaluated_get(deps)
+    pts=[ob.matrix_world@p.co for p in ob.data.vertices]
+    return BVHTree.FromPolygons(pts,[tuple(f.vertices) for f in ob.data.polygons]),pts
+def contact(prop,part,max_gap=None):
+    outside,_=surface(prop)
+    skin,pts=surface(part)
+    assert not outside.overlap(skin),(prop,part,'crossing')
+    if max_gap is not None:
+        gap=min(outside.find_nearest(p)[3] for p in pts)
+        print('Clearance',prop,part,round(gap,3))
+        assert gap<max_gap,(prop,part,gap)
+wrap='Shawl | shoulder to bias hem'
+right='R hand • stirring'
+left='L hand • gather'
+contact('Stirring paddle',right,.3)
+contact(wrap,left,.5)
+contact('Selvedge',left,.7)
+for part in ('Near sleeve','Far sleeve','Turned cuff'):
+    for prop in (wrap,'Bound hem'):contact(prop,part)
+rig=b.data.objects['Mother • FK']
+assert len(rig.pose.bones)==36
+for stem in ('UpperArm','Forearm'):
+    lengths=[rig.data.bones[stem+'.'+side].length for side in 'RL']
+    print(stem,lengths)
+    assert abs(lengths[0]-lengths[1])<.001
+# Exercise individual controls in memory only. Restore the rest pose before all renders.
+def test_joint(bone,parts):
+    pb=rig.pose.bones[bone]
+    original=pb.matrix_basis.copy()
+    before=[list(points(n)) for n in parts]
+    try:
+        pb.rotation_euler.x+=.075
+        b.context.view_layer.update()
+        for n,ps in zip(parts,before):
+            delta=max((a-c).length for a,c in zip(ps,points(n)))
+            print('Control',bone,n,round(delta,3))
+            assert delta>.15
+        if bone=='Hand.R':contact('Stirring paddle',right,.3)
+    finally:
+        pb.matrix_basis=original
+        b.context.view_layer.update()
+test_joint('Hand.R',['Stirring paddle',right])
+test_joint('Forearm.L',['Near sleeve','Turned cuff',left])
+for side,part in [('L',left),('R',right)]:
+    for digit in ['Thumb','Index','Middle','Ring','Little']:
+        test_joint(digit+'2.'+side,[part])
 if os.getenv('ANGLES'):
     s.render.use_compositing=False
     s.render.resolution_x=660

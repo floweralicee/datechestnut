@@ -1,0 +1,118 @@
+"""Bent sleeves, oriented palm sections and ten flexed digits in the rest pose."""
+actors.append(group('06   |   Mother • hands and paddle'))
+def limb(n,ps,rs,h,flat=1):
+    return tube(n,[P(*p) for p in ps],rs,h,2,16,flat)
+def tailor(n,ps,radii):
+    # Flute the cross sections and compress on the inside of the elbow.
+    ob=limb(n,ps,radii,blue)
+    for i,p in enumerate(ob.data.vertices):
+        j,k=divmod(i,16)
+        offset=p.co+ob.location-P(*ps[j])
+        angle=k*tau/16
+        amt=.045*sin(5*angle+.55*j)+.041*cos(3*angle-.45*j)
+        p.co+=offset*amt
+    return ob
+parent=body
+tailor('Far sleeve',[(651,242,23),(643,254,34),(633,272,41),(613,322,49),
+    (607,347,47),(609,379,45),(590,382,41),(570,380,32),(535,377,17),
+    (528,378,15),(523,375,13),(517,377,11),(505,374,9)],
+    [17,32,37,35,32,33,33,34,30,27,30,26,21])
+tailor('Near sleeve',[(660,252,-126),(660,275,-150),(656,297,-151),(651,337,-172),
+    (652,366,-183),(656,394,-194),(653,413,-198),(639,418,-191),(623,405,-180),
+    (615,403,-170),(612,400,-167),(604,394,-159),(596,386,-152),(585,376,-143)],
+    [19,35,39,37,35,37,33,34,33,29,33,28,28,21])
+def cuff(n,wrist,inside):
+    t=(inside-wrist).normalized()
+    if n=='Turned cuff':wrist=wrist+t*6
+    def roll(label,profile,m):
+        return tube(label,[wrist+t*d for d,r in profile],[r for d,r in profile],m,2,20,.91)
+    roll(n,[(29,25),(27,29),(23,28),(9,25),(2,26),(1,24),(1,18),(3,17),(9,17)],trim)
+    roll(n+' • facing',[(2,25),(3,26.6),(5,26.3),(6,25)],fold)
+    roll(n+' • seam',[(22,27.2),(23,28.6),(24,28.6),(25,27.8)],trim)
+origin=P(459,367,0)
+axis=Vector((.405,0,.914)).normalized()
+def Q(t,r=0,d=0):return origin+axis*t+Vector((axis.z*r,d,-axis.x*r))
+joints={'R':[P(643,254,34),P(605,375,45),Q(10,40,6),Q(2,0,15)],
+        'L':[P(660,275,-150),P(651,413,-198),P(576,366,-135),P(572,341,-141)]}
+# Keep humerus and forearm lengths identical. Project the preferred elbow
+# onto the circle shared by the shoulder and wrist reach spheres.
+def solve_elbow(sh,guide,wr,upper=136,lower=109):
+    direction=(wr-sh).normalized()
+    length=(wr-sh).length
+    along=(upper*upper+length*length-lower*lower)/(2*length)
+    bend=guide-sh-direction*(guide-sh).dot(direction)
+    return sh+direction*along+bend.normalized()*sqrt(upper*upper-along*along)
+for chain in joints.values():
+    chain[1]=solve_elbow(*chain[:3])
+for side,n in zip('RL',['Right cuff','Turned cuff']):
+    sh,el,wr,kn=joints[side]
+    cuff(n,wr,el)
+digits={'R':{},'L':{}}
+def finger(side,name,ps,r):
+    digits[side][name]=[ps[i] for i in (0,2,4,-1)]
+    return tube(name,ps,r,skin,2,12,.94)
+def palm(n,sections,u,v):
+    return rings(n,[[center+u*(a*cos(i*tau/20))+v*(h*sin(i*tau/20)) for i in range(20)]
+                    for center,a,h in sections],skin,2)
+def sculpt(name,parts):
+    # Fuse webbing, thumb root and wrist into a closed cage. Retain a light
+    # subdivision surface for the final silhouette. Both hands stay independent.
+    b.context.view_layer.update()
+    b.ops.object.select_all(action='DESELECT')
+    for part in parts:part.select_set(True)
+    b.context.view_layer.objects.active=parts[0]
+    b.ops.object.convert(target='MESH')
+    b.ops.object.join()
+    hand=b.context.object
+    hand.name=name
+    hand.data.remesh_voxel_size=.79
+    hand.data.use_remesh_preserve_volume=True
+    b.ops.object.voxel_remesh()
+    for f in hand.data.polygons:f.use_smooth=True
+    smooth=hand.modifiers.new('Soften webbing','SMOOTH')
+    smooth.iterations=4
+    smooth.factor=.57
+    return hand
+parent=grip=control('POSE • paddle grip',joints['R'][2],body)
+b.context.view_layer.update()
+tube('Stirring paddle',[Q(t) for t in (-108,-106,-91,-75,-56,-26,21,56,61,62)],
+     [11,15,15,11,7.1,6.6,6.7,8,8,6],'post:754231',2,24,.95)
+def stirring():
+    hand=[palm('Wrist and palm',[(Q(t,r,d),a,h) for t,r,d,a,h in [
+        (11,62,8,14,12),(10,43,6,14,10),(10,36,6,13,10),(8,28,5,15,12),
+        (5,20,7,18,12),(3,12,13,20,9),(1,3,14,19,7),(0,-6,14,18,6),(0,-10,13,14,3)]],
+        axis,Vector((0,1,0)))]
+    for i,(name,t,r,reach) in enumerate([('Index',14,5.3,5),('Middle',3.9,5.25,9),('Ring',-5.8,4.85,6),('Little',-14.5,4.1,1)]):
+        points=[Q(t+dt,w,d) for dt,w,d in [(i*.6,5,14),(i*.2,-5,13),(.6,-12.5+i*.4,9),(.6,-13.2+i*.42,1),
+            (.25-i*.48,-11+i*.45,-8),(-.6-i*.4,-6,-11.7),(-1.1-i*.36,reach-2,-11.8),(-1.5,reach,-10.7),(-2,reach+1,-10)]]
+        hand.append(finger('R',name,points,[r*f for f in (1.07,1.04,1,.91,.96,.87,.82,.67,.25)]))
+    hand.append(finger('R','Thumb',[Q(*p) for p in [(8,34,4),(11,26,-2),(13,19,-8),(13,14,-13),
+        (12,8,-17),(11,1,-20),(11,-4,-20),(12,-6,-19),(13,-7,-19)]],
+        [9.4,11.6,9,7,6.3,5.9,5.6,4.5,2]))
+    return sculpt('R hand • stirring',hand)
+right_hand=stirring()
+parent=gather=control('POSE • gather',joints['L'][2],body)
+b.context.view_layer.update()
+def gathering():
+    # Rotate from the diagonal wrist section into the spread of the knuckles.
+    rows=[]
+    for x,v,y,w,h,tilt in [(590,378,-147,14,11,.9),(576,366,-135,13,11,.67),
+        (571,360,-133,12,10,.41),(569,353,-134,14,10,.22),
+        (570,345,-137,16,10,.08),(572,339,-141,15.5,8,-.34),
+        (575,335,-142,14,7,-.56),(577,332,-143,11,5,-.7)]:
+        rows.append([P(x,v,y)+Vector((cos(tilt)*w*cos(t),h*sin(t),sin(tilt)*w*cos(t)))
+                    for t in [tau*i/20 for i in range(20)]])
+    hand=[rings('Holding the shawl',rows,skin,2)]
+    for i,(name,x,v,u,r) in enumerate([('Index',559,334,588,5),('Middle',565,338,595,4.9),
+                                    ('Ring',572,344,596,4.5),('Little',579,350,594,3.9)]):
+        y=-147+i*.7
+        ps=[P(*p) for p in [(x+4,v+10,y+6),(x,v+2,y+3),(x+2,v-4,y),
+            (x+10,v-10,y-2),(u-8,v-14+i,y-3),(u-3,v-14+i,y-2),
+            (u,v-12+i,y),(u+1,v-10+i,y+3),(u+1,v-9+i,y+4)]]
+        hand.append(finger('L',name,ps,[r*f for f in (1.34,1.25,1.07,.92,1,.89,.83,.69,.26)]))
+    hand.append(finger('L','Thumb',[P(*p) for p in [(570,354,-132),(565,343,-128),(564,334,-126),
+        (569,326,-120),(575,322,-118),(581,321,-118),(586,321,-118),(588,322,-119)]],
+        [9,10,8,6.9,6.2,5.8,5,2]))
+    return sculpt('L hand • gather',hand)
+left_hand=gathering()
+parent=body

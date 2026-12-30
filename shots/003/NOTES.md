@@ -1,10 +1,10 @@
 # 003 · Predawn
 
-**Review status** — Still 02, awaiting direction. Still 01 was rejected as too three-dimensional. The old provisional loop survives in the original checkout, the two original commits and the local blockout copy. This build contains a single posed frame at 24 fps.
+**Review status** — Still 03, awaiting review. Still 01 was rejected as too three-dimensional. The old provisional loop survives in the original checkout, the two original commits and the local blockout copy. This build contains a single posed frame at 24 fps.
 
 The board places the cooking action low, leaving the arc of her back and wedge of space between the bowed head and paddle. The far hand stirs. The near hand keeps the shawl closed. Keep the glass free around her eyes, nose and jaw. The lid is closest. Maintain clear air between the bail and the chopsticks. The lit wall, iron rim and pale millet should lead toward the hand.
 
-The framed kitchen and mother are a camera-specific set and upper-body model. Chest, head, shawl, elbow and grip pivots are parented. Facial arcs, jaw corrective, swept hair, thumb and individual digits can be edited. The controls are for posing. Before acting, add a deformation rig, complete the hidden side of the face as needed, bind strokes to the deformed surface and check the hand through the arc. Build the rest of the body only when coverage calls for it.
+The framed kitchen and mother are a camera-specific set and upper-body model. The chest drives the head, shawl and armature. The two arms use FK. The rig is for fitting the pose. The hands are remeshed in the closed position. Adjacent digits share some surface and need separate topology before opening the fingers. Before acting, refine weights and wrist bends, finish the hidden side as needed and test brush marks and contact through the arc. Build the rest of the body only when coverage calls for it.
 
 ## Review log
 
@@ -22,9 +22,18 @@ The director wants the final image to read as painted 2D. The production method 
 - Reduced the pot diameter and moved its center toward the hand. There is more air around the mug, the bowl and the pot. The lid stays in front.
 - The hand-painted highlights are tied to the rest pose and this camera. Before animating, test the art direction through the stirring arc. The brush strips need deformation binding where their parent mesh bends.
 
+## Still 03 · Hands and posture
+
+The director liked the move toward painted 2D but found the anatomy and hand placement unconvincing. The right hand stirs and the left gathers the wrap at the chest. The director confirmed this action for 003.
+
+- In the earlier neutral views the shaft ran into the palm, the near arm was too short and facial marks stood away from the cheek. Replaced both arms, posed the fingers against the actual handle and folded a shaped cloth edge between thumb and fingertips. Checked convergence of the folds in the front view. Refit the facial marks, exposed the neck and separated the chin from the collar.
+- Preserved a slightly open angle at the right wrist and offset finger lengths to break the regular spacing. The upper arm is 136 field units on both sides and the forearm is 109. The camera still foreshortens the left arm.
+- Checked both hands against their props, cloth against sleeves and cuffs, and paddle depth in a fresh process. Tested small rotations in memory without saving pose changes. The grip does not constrain the blade to the pot during posing. Test against the pot again after edits.
+- The UV shadows and accents describe this pose. Revisit the contact shadows after a large change. The brushwork and profile favor this side view. The acting test is still on hold.
+
 ## Local review files
 
-- renders/review.jpg compares the storyboard, v2 key, first still and current revision.
+- renders/review.jpg compares the storyboard, v2 key, second still and current revision.
 - renders/passes.jpg shows clay, environment, grayscale and final color.
 - renders/face.png, grip.png and side.png are alternate inspection angles.
-- renders/revision.jpg compares the two stills. renders/still-01 preserves the previous look and renders/still-02 holds the new packed scene and image. Save new versions under separate names.
+- renders/revision.jpg compares Stills 02 and 03. renders/still-03 holds the new packed scene and image, six neutral views under pose and the hand comparison in hands.jpg. The two earlier versions remain in their own folders. Save new versions under separate names.

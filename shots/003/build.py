@@ -136,9 +136,11 @@ include('mother')
 include('gouache')
 include('accents')
 include('bristles')
+include('rig')
 # Set the final acting angle after fitting marks to the head.
 head.rotation_euler.y=math.radians(-8.5)
-head.location+=Vector((6,0,1))
+head.location+=Vector((-4,0,5))
+head.scale=(.965,)*3
 include('air')
 parent=None
 lights=group('08   |   Cold glass · banked coals')

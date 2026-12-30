@@ -13,6 +13,9 @@ The reference machine is an M4 Pro with 48 GB unified memory, 20 GPU cores and M
 | pigment.py | Shared normal and color group plus material-family settings |
 | kitchen.py and paper.py | Construct stove, counter, vessels, lattice, individually printed and curled sheets |
 | mother.py | Subdivision cages, sweep sections, garment, facial marks and pose hierarchy |
+| arms.py and fit.py | Solve the elbow positions, build closed hands, fit pads, shape the shawl and add jacket fastenings |
+| rig.py | Construct the 36-bone arm and hand rig and assign weights after the rest-pose paint bind |
+| scripts/study_pose.py | Inspect the profile, front, overhead, paddle grip, reverse grip and shawl in neutral light |
 | accents.py | Fit strokes against evaluated surfaces and parent by hit owner |
 | air.py | Build steam, depth treatment, halation and color falloff |
 | scripts/inspect_scene.py | Inventory scenes, lighting, layers, groups and selected connections |
@@ -24,7 +27,7 @@ The reference machine is an M4 Pro with 48 GB unified memory, 20 GPU cores and M
 1. Preserve the last useful scene and image together. Run commands in README.md from the repository root. The camera looks along positive Y and slightly down. P(x, v, y) holds a point at a chosen position in the 960 by 540 field as its depth changes. The world scale is 0.00265 metres per unit. It is a staging convention.
 2. Rebuild the default view first. Use the clay pass to isolate masses and the set pass to catch lines hidden by the mother. All shader masks are packed on save. The clean checkout can rebuild from source on the documented Mac without private references.
 3. Review at thumbnail and delivery size. Limited sample count introduces variance at thin translucent edges. For Still 01, 32 samples at 1080p took about 52 seconds with six CPU threads. Confirm cost again before any future sequence.
-4. Reopen in a fresh process for validation. During pose work the hand and paddle share an empty. Rotating the wrist alone will separate it from the cuff. Add forearm deformation before animating. The far shoulder, face details and drape follow this composition. Camera changes require another fit check. Fine paint currently follows rigid parents. Steam uses shaped translucent strips and has no animation.
+4. Reopen in a fresh process for validation. Use the FK bones for fitting. The right hand and paddle share a bind pivot and both use Hand.R. The cuff follows the forearm. Test the wrist seam and painted marks again after posing. The far shoulder, face details and drape follow this composition. Camera changes require another fit check. Fine paint currently follows rigid parents. Steam uses shaped translucent strips and has no animation.
 5. Stage named scripts and notes, check the index, then compare the pushed SHA with local HEAD. Never stage assets, references, caches, working scenes or footage.
 
 ## Local tool check
@@ -36,6 +39,12 @@ The optional MCP trial used a separate Blender process with factory preferences,
 Edit each color patch in scripts/washes.py in its named local region. Texture UVs are created in gouache.py from undeformed vertices before the final head tilt. The masks are attached to individual surfaces and require no live camera projection. Align the hand painted planes with a changed rest pose before building strokes. The grip and surrounding sleeve have separate maps. The ink plate on the mug uses a second, cylindrical UV set.
 
 Change edge color, width, spacing and angle in bristles.py. The ray casts happen once during construction. The resulting ribbons use a color attribute for opacity and pigment. Soft edges and camera-facing strips are composition-specific. Inspect 100% crops and the grayscale thumbnail for highlights that suggest shiny plastic. Keep each version in a separate ignored review folder.
+
+## Still 03 anatomy checks
+
+Run study_pose.py on the packed scene. It writes six diagnostic images under pose beside the Blender file. The script hides the kitchen and reassigns materials in memory. Use a fresh process to validate. The neutral hands and cloth reveal intersections that painted colors can conceal. The check in validate_assets.py measures mesh clearance and exercises the controls on a temporary pose in memory. It creates no keyframes.
+
+The starting joint coordinates live in arms.py. The elbow guide selects a bend direction while the shoulder and wrist determine reach. The right hand is built in paddle coordinates. The left closes around the leading pleat. Fit the hand to the evaluated prop before binding. In the rig, the first three bones per side form the arm and wrist chain. Each digit has three more. Weights are provisional for the closed pose. Visible folds near the grip have a Pinch • tension shape key on the shawl. Cloth contact is fitted at rest and will need adjustment if the wrist moves.
 
 ## Lessons from the still
 

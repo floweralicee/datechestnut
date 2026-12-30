@@ -13,11 +13,12 @@ PASS=clay ./build.sh
 PASS=set ./build.sh
 SIZE=100 SAMPLES=20 ./build.sh
 ANGLES=1 "$BLENDER" -b --factory-startup -Y shots/003/build/003.blend --python-exit-code 1 -P scripts/validate_assets.py
+"$BLENDER" -b --factory-startup -Y shots/003/build/003.blend --python-exit-code 1 -P scripts/study_pose.py
 python3 scripts/compare_renders.py
 ```
 
-The default review is 960 × 540. SIZE is a percentage of 1920 × 1080. Clay and kitchen renders go to `shots/003/renders`. The comparison requires private `refs/shot.jpg`, `refs/key.png` and `renders/blockout.png`. The original build is recoverable at d64a02c.
+The default review is 960 × 540. SIZE is a percentage of 1920 × 1080. Clay and kitchen renders go to `shots/003/renders`. The comparison requires private `refs/shot.jpg`, `refs/key.png` and `renders/still-02/003.png` or `renders/blockout.png`. The hand comparison also uses neutral views in `renders/still-02/pose`. The original build is recoverable at d64a02c.
 
-Open `shots/003/build/003.blend` and use F12 for the lit still. Solid mode only shows material swatches. Select the named MOVE and POSE empties in the Outliner. Use Save As under `shots/003/work` before hand edits. The build directory is replaced on rebuild. Review copies of the still and packed scene live in `shots/003/renders/still-02`. The previous look is archived under `still-01`. See `renders/revision.jpg` locally for the comparison. The revised materials use painted UV color blocks, a small amount of light response and individual brush marks parented to the mesh.
+Open `shots/003/build/003.blend` and use F12 for the lit still. Solid mode only shows material swatches. For the arms select `Mother • FK` in collection 06b, toggle viewport overlays with Shift Alt Z and enter Pose Mode with Ctrl Tab. Rotate `Hand.R` for the paddle or `Forearm.L` for the near cuff. The grip empties set the bind alignment. Use the bones for pose changes. Use Save As under `shots/003/work` before hand edits. The build directory is replaced on rebuild. Review copies of the still and packed scene live in `shots/003/renders/still-03`. Earlier looks are archived under `still-01` and `still-02`. See `renders/hands.jpg` and `renders/revision.jpg` locally for the comparison. The revised materials use painted UV color blocks, a small amount of light response and individual brush marks parented to the mesh.
 
 See [shot notes](shots/003/NOTES.md), [pipeline](docs/production-pipeline.md), [art and continuity](docs/art-direction.md), [technical research](docs/research.md) and [decisions](docs/approved-decisions.md). Git holds technical source and notes only.

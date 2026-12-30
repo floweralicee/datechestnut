@@ -6,7 +6,7 @@ surfaces={
     'Soot':('Bob |','Fringe','Cut fringe','Upswept','Temple'),
     'Wrap':('Shawl |','Selvedge','Bound hem'),
     'Jacket':('Far sleeve','Near sleeve','Turned cuff','Right cuff','Cotton jacket'),
-    'Palm':('Wrist and palm','Grip •','Thumb pad'),
+    'Palm':('R hand',),'Gather':('L hand',),
     'Paddle':('Stirring paddle',),
     'Glaze':('Vacuum flask',),
     'Bamboo':('Bamboo jar',),'China':('Enamel mug','Cup lid','Handle'),'Stoneware':('Stoneware',),
@@ -14,7 +14,7 @@ surfaces={
     'Board':('Lid • plank',)}
 b.context.view_layer.update()
 def wash(id):
-    m=mat({'Rouge':'skin:9e5547','Soot':'hair:2e2229','Wrap':'wool:602736','Jacket':'wool:242742','Palm':'skin:ae5e4c','Paddle':'post:743628','Glaze':'enamel:712a2f','Ice':'pane:7896be','Ash':'685053','Rice':'milk:a77952','Board':'wood:453036','Stoneware':'enamel:44313a','China':'enamel:a39783','Bamboo':'post:604233'}[id]).copy()
+    m=mat({'Rouge':'skin:9e5547','Soot':'hair:2e2229','Wrap':'wool:602736','Jacket':'wool:242742','Gather':'skin:a05a48','Palm':'skin:ae5e4c','Paddle':'post:743628','Glaze':'enamel:712a2f','Ice':'pane:7896be','Ash':'685053','Rice':'milk:a77952','Board':'wood:453036','Stoneware':'enamel:44313a','China':'enamel:a39783','Bamboo':'post:604233'}[id]).copy()
     m.name='Gouache | '+id
     t=m.node_tree
     flat=next(n for n in t.nodes if n.label=='Pigment')
@@ -44,7 +44,7 @@ def wash(id):
     matte=node(t,'ShaderNodeVectorMath',-203,-194,'Bounce only')
     matte.operation='SCALE'
     link(t,flat,0,matte,0)
-    matte.inputs['Scale'].default_value=.16 if id not in ('Soot','Wrap','Palm') else .08
+    matte.inputs['Scale'].default_value=.16 if id not in ('Soot','Wrap','Palm','Gather') else .08
     if id!='Ice':link(t,matte,0,base,'Base Color')
     return m
 paints={id:wash(id) for id in surfaces}
