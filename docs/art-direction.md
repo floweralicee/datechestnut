@@ -6,6 +6,8 @@ The director rejected 003 Still 01 because it still looked too three-dimensional
 
 Keep the kitchen modest, northern Chinese and specific to 1975. Light reveals wear on the handle and cup. Use angular, broken color masses and short dry accents. Keep the strongest contrast at the profile and cooking hand. Leave quiet passages around them.
 
+For 003, keep the paper window pale and the face in relative shadow. Let the light pick out the top of the stirring sleeve. The early steam has fine, irregular edges, catches cool light and drifts left. Leave the warmest light near the porridge. Save the narrow fragrance motif for the covered pot later. The second painted study guides the palette and light. Use the storyboard for the position of the head, hands, pot, lid and serving bowls.
+
 ## Character
 
 Preserve the young mother's short swept bob, dark headband, little turn at the nape, narrow features, warm cheek, indigo jacket and dark red wrap. Panel 003 establishes the downward angle, the compact gesture and the sweep of hair across the eyes. Panel 004 clarifies the fringe, ear, cheek marks and smile. Keep the sight line to the pot legible through the tilt of the head.

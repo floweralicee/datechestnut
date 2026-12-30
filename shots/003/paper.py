@@ -14,7 +14,7 @@ def texture(o,uv):
     layer=o.data.uv_layers.new(name='Printing plate')
     for l in o.data.loops:layer.data[l.index].uv=uv[l.vertex_index]
 rng=random.getstate()
-stocks=[printed(c,'press'+str(i),.92) for i,c in enumerate(['71616a','957b74','88706e','746674'])]
+stocks=[printed(c,'press'+str(i),.24) for i,c in enumerate(['544f61','5b5262','565163','544d5f'])]
 for row,v in enumerate([450,336,204,80,-52]):
     x=-100+R(-50,40)
     while x<994:

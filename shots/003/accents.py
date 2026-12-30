@@ -81,8 +81,8 @@ for i in range(95):
     x=R(287,580)
     v=R(456,521)
     paint('Lid • plank',[(x,v),(x+R(-27,28),v+R(-2,2))],R(.4,1.6),random.choice(['wood:8c5943','wood:392534']))
-strokeset(('Lid • plank','Bridge handle','Lid • charred'),'lit:e08c52',[(3,[(288,494),(307,484),(348,474),(387,470),(430,469)]),(1.8,[(398,478),(398,467),(411,465),(435,468)])])
-strokeset(('Cast iron','Recess'),'lit:f4a75e',[(1.7,[(312,426),(337,415),(360,411),(400,409),(435,409),(470,411)]),(1.8,[(317,437),(337,443),(371,447),(427,450)])])
+strokeset(('Lid • plank','Bridge handle','Lid • charred'),'lit:b9a39f',[(3,[(288,494),(307,484),(348,474),(387,470),(430,469)]),(1.8,[(398,478),(398,467),(411,465),(435,468)])])
+strokeset(('Cast iron','Recess'),'lit:e3d5d9',[(1.7,[(312,426),(337,415),(360,411),(400,409),(435,409),(470,411)]),(1.8,[(317,437),(337,443),(371,447),(427,450)])])
 parent=None
 env_marks=group('03b  |   Scuffs and reflected light')
 actors.append(group('07b  |   Brush accents'))
@@ -95,7 +95,7 @@ for (owner,h),(u,w) in strokes.items():
     if h not in tints:
         tint=mat(h).copy()
         tint.name='Drag • '+h
-        tint.node_tree.nodes.get('Principled BSDF').inputs['Alpha'].default_value=(.15 if owner.parent else .31) if h.startswith('lit') else (.22 if owner.parent else .42)
+        tint.node_tree.nodes.get('Principled BSDF').inputs['Alpha'].default_value=(.11 if owner.parent else .23) if h.startswith('lit') else (.1 if owner.parent else .24)
         tints[h]=tint
     mark=mesh('Dab | '+owner.name,u,w,tints[h],0,smooth=False)
     mark.visible_shadow=False

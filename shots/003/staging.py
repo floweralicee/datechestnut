@@ -12,7 +12,7 @@ def place_set():
             place(o,P(588,279,230),P(593,280,230),(.98,1,.89))
         elif n.startswith(('Dried chilli','Stalk','Raffia')):
             place(o,P(211,0,165),P(219,0,165),(.82,1,1.16))
-        elif n.startswith(('Vacuum flask','Rolled edge','Bail','Peony','Pollen','Leaf')) or n=='Occlusion':
+        elif n.startswith(('Vacuum flask','Rolled edge','Bail')) or n=='Occlusion':
             place(o,(111,-90,0),(127,-284,-19),(1.01,1,1.32))
         elif n.startswith(('Cup lid','Enamel mug','Cobalt rim','Chipped glaze','Handle')) or n=='Occlusion.001':
             place(o,(220,-84,0),(236,-128,-19),(1.10,1.1,1.14))
@@ -32,7 +32,5 @@ def place_set():
             place(o,(112,-106,0),(112,-165,-19),(1,1.7,1))
         elif n.startswith(('Back worktop','Counter apron','Mud brick','Clay stove')):
             o.location.z-=19
-        elif n.startswith(('Ember haze','Long breath','Curl','Hearth glow')):
-            o.location+=Vector((-29,0,-19))
     b.context.view_layer.update()
 place_set()

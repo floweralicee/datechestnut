@@ -136,6 +136,17 @@ include('mother')
 include('gouache')
 include('accents')
 include('bristles')
+# Capture coordinates before subdivision, posing and set placement.
+def bind_grain():
+    import numpy as np
+    for ob in s.objects:
+        if ob.type!='MESH' or ob.name.startswith('Bristle |'):continue
+        data=ob.data
+        rest=np.empty(len(data.vertices)*3,dtype=np.float32)
+        data.vertices.foreach_get('co',rest)
+        data.attributes.new('PaintBound','FLOAT','POINT').data.foreach_set('value',np.ones(len(data.vertices),dtype=np.float32))
+        data.attributes.new('PaintRest','FLOAT_VECTOR','POINT').data.foreach_set('vector',rest)
+bind_grain()
 include('rig')
 # Author the head directly in the panel's bowed pose.
 include('air')
@@ -144,14 +155,14 @@ parent=None
 lights=group('08   |   Cold glass · banked coals')
 area('Blue hour',P(570,130,174),P(604,214,-44),280000,(.30,.47,1),280)
 area('Window bounce',P(513,239,65),P(456,380,0),73000,(.50,.63,1),126)
-area('Fire on fringe',P(478,153,-93),P(541,143,-102),8700,(1,.45,.16),49)
-area('Grazing light',P(540,277,-195),P(600,306,-160),12600,(1,.46,.22),54)
+area('Sky on fringe',P(478,153,-93),P(541,143,-102),5400,(.71,.77,1),49)
+area('Grazing light',P(540,277,-195),P(600,306,-160),4900,(.74,.73,1),54)
 area('Window edge',P(727,112,-42),P(644,172,-119),154000,(.35,.52,1),104)
 area('Kettle rim',P(244,202,101),P(144,331,-140),65500,(.56,.59,1),124)
 area('Room fill',P(460,70,-399),P(460,250),102000,(.39,.45,.92),570)
-area('Stove mouth',P(383,402,-83),P(530,259,-55),27600,(1,.36,.13),100)
-area('Fire on cheek',P(492,278,-100),P(570,215,-72),12200,(1,.43,.195),65)
-area('Embers under rim',P(343,408,-163),P(355,474,-278),153000,(1,.34,.07),90)
+area('Stove mouth',P(383,402,-83),P(530,259,-55),4600,(1,.61,.46),100)
+area('Fire on cheek',P(492,278,-100),P(570,215,-72),3900,(1,.52,.39),65)
+area('Embers under rim',P(343,408,-163),P(355,474,-278),1200,(1,.53,.34),90)
 for a in b.context.screen.areas:
     if a.type=='VIEW_3D':
         v=a.spaces.active

@@ -18,14 +18,24 @@ def field():
     g=b.data.node_groups.new('003  •  Scumble and broken normals','ShaderNodeTree')
     for name,typ in [('Grain','Vector'),('Load','Float'),('Tilt','Float')]:
         g.interface.new_socket(name=name,in_out='INPUT',socket_type='NodeSocket'+typ)
-    for name,typ in [('Value','Float'),('Normal','Vector')]:
+    for name,typ in [('Value','Float'),('Normal','Vector'),('Coordinates','Vector')]:
         g.interface.new_socket(name=name,in_out='OUTPUT',socket_type='NodeSocket'+typ)
     a=node(g,'NodeGroupInput',-1100,0)
     o=node(g,'NodeGroupOutput',1050,0)
-    uv=node(g,'ShaderNodeTexCoord',-1100,310)
+    anchor=node(g,'ShaderNodeAttribute',-1930,620)
+    anchor.attribute_name='PaintRest'
+    flag=node(g,'ShaderNodeAttribute',-1930,875)
+    flag.attribute_name='PaintBound'
+    objco=node(g,'ShaderNodeTexCoord',-1930,335)
+    uv=node(g,'ShaderNodeMix',-1450,555,'Rest position or rigid object space')
+    uv.data_type='VECTOR'
+    link(g,flag,'Fac',uv,0)
+    link(g,objco,'Object',uv,4)
+    link(g,anchor,'Vector',uv,5)
+    link(g,uv,1,o,2)
     v=node(g,'ShaderNodeVectorMath',-870,380,'Stroke direction')
     v.operation='MULTIPLY'
-    link(g,uv,'Object',v,0)
+    link(g,uv,1,v,0)
     link(g,a,0,v,1)
     d=node(g,'ShaderNodeTexVoronoi',-650,440,'Broken planes')
     d.inputs['Scale'].default_value=1
@@ -39,7 +49,7 @@ def field():
         link(g,vec,idx,n,0)
         return n
     wash=noise(v,0,-645,-10,.52)
-    grain=noise(uv,'Object',-640,-430,.91)
+    grain=noise(uv,1,-640,-430,.91)
     sc=mathnode(g,'MULTIPLY',-410,100,wash,2.3)
     tooth=mathnode(g,'MULTIPLY',-410,-180,grain,1.85)
     tot=mathnode(g,'ADD',-200,230,grey,sc)
@@ -53,10 +63,32 @@ def field():
     n=node(g,'ShaderNodeVectorMath',-150,-100)
     n.operation='SUBTRACT'
     n.inputs[1].default_value=(.5,)*3
-    link(g,d,'Color',n,0)
+    # Broken normals at three sizes. Turn the bristles between layers.
+    cells=d
+    for j,(angle,scale,weight) in enumerate([(.56,2.55,.41),(-.31,6.7,.26)]):
+        y=-850-380*j
+        spin=node(g,'ShaderNodeVectorRotate',-880,y,'Turn brush')
+        spin.inputs['Axis'].default_value=(0,1,0)
+        spin.inputs['Angle'].default_value=angle
+        link(g,v,0,spin,0)
+        tip=node(g,'ShaderNodeTexVoronoi',-650,y,'Short dry stroke')
+        tip.inputs['Scale'].default_value=scale
+        link(g,spin,0,tip,0)
+        blend=node(g,'ShaderNodeMix',-390+j*205,y)
+        blend.data_type='RGBA'
+        blend.inputs[0].default_value=weight
+        link(g,cells,'Color' if j==0 else 2,blend,6)
+        link(g,tip,'Color',blend,7)
+        cells=blend
+    axis=node(g,'ShaderNodeVectorTransform',52,-720,'Follow the object')
+    axis.vector_type='VECTOR'
+    axis.convert_from='OBJECT'
+    axis.convert_to='WORLD'
+    link(g,cells,2,n,0)
+    link(g,n,0,axis,0)
     t=node(g,'ShaderNodeVectorMath',80,-100)
     t.operation='SCALE'
-    link(g,n,0,t,0)
+    link(g,axis,0,t,0)
     link(g,a,2,t,'Scale')
     add=node(g,'ShaderNodeVectorMath',315,-100)
     add.operation='ADD'
@@ -79,7 +111,7 @@ styles={
 'enamel':((.12,.16,.09),.31,.13,.18,1),
 'iron':((.09,.18,.24),.45,.26,.13,.92),
 'milk':((.09,.17,.23),.34,.11,.24,.82),
-'pane':((.061,.16,.084),.155,.08,1,0),
+'pane':((.061,.16,.084),.068,.08,1,0),
 'line':((.17,.17,.2),.21,.12,.65,.65),
 'lit':((.17,.17,.2),.26,.1,1,.35)}
 def bitmap(t,id,x,y):
@@ -98,25 +130,24 @@ def mat(code):
     m.diffuse_color=color(h)
     t=m.node_tree
     t.nodes.clear()
-    g=node(t,'ShaderNodeGroup',-500,0)
+    g=node(t,'ShaderNodeGroup',-1650,160)
     g.node_tree=pig
     for i,v in enumerate((grain,load,tilt)):g.inputs[i].default_value=v
-    g.inputs[1].default_value=load*.51
+    g.inputs[1].default_value=load*.39
     shade=node(t,'ShaderNodeVectorMath',-250,180,'Pigment')
     shade.operation='SCALE'
     shade.inputs[0].default_value=color(h)[:3]
     # Local dry strokes on each principal plane, never screen-space.
-    coords=node(t,'ShaderNodeTexCoord',-1650,550)
     scale=node(t,'ShaderNodeVectorMath',-1410,550)
     scale.operation='SCALE'
     scale.inputs['Scale'].default_value=1/490
-    link(t,coords,'Object',scale,0)
+    link(t,g,'Coordinates',scale,0)
     grainmap=bitmap(t,'fibres' if style in ('wood','hair','post') else 'marks',-1160,550)
     grainmap.projection='BOX'
     grainmap.projection_blend=.35
     link(t,scale,0,grainmap,'Vector')
     mod=mathnode(t,'SUBTRACT',-860,550,grainmap,.5)
-    mod=mathnode(t,'MULTIPLY',-650,550,mod,load*1.62)
+    mod=mathnode(t,'MULTIPLY',-650,550,mod,load*.88)
     gain=mathnode(t,'ADD',-440,550,g,mod)
     gain=mathnode(t,'MAXIMUM',-215,550,gain,.21)
     link(t,gain,0,shade,'Scale')

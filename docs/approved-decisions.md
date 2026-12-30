@@ -10,9 +10,11 @@ Use a real editable 3D set, local renders and a reproducible build. Retain the b
 - Still 02 improved the painted read. The director flagged the anatomy, hand placement and simplicity of the model. In 003 her right hand stirs while her left gathers the shawl at her chest. See the local renders/still-03/hands.jpg.
 - Still 03 followed the painted concept too closely. Use the storyboard for staging, human anatomy and silhouette across the film. Restrict the concept art and color script to color. Still 04 matches the pose and set to panel 003. Panel 004 clarifies the fringe over the eyes. See the local renders/still-04/staging.jpg.
 
+- The director flagged the first painting's lighting and steam and requested a consistent Blender look informed by OVERGROWN. For 003, keep the paper window luminous, the face in shadow, cool light on the sleeve and translucent vapor rising into the light. Review against the board and the second color study in renders/still-05/staging.jpg and painting.jpg.
+
 ## Awaiting approval
 
-Still 04 awaits visual review. Approval of the frame unlocks only a small acting test at 24 fps. Review the original animatic for the cut length before setting timing. Final rendering requires separate approval.
+Still 05 awaits visual review. Approval of the frame unlocks only a small acting test at 24 fps. Review the original animatic for the cut length before setting timing. Final rendering requires separate approval.
 
 ## Change log policy
 

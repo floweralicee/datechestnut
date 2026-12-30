@@ -65,10 +65,35 @@ for side in 'RL':
     bend=degrees((forearm.tail_local-forearm.head_local).angle(hand.tail_local-hand.head_local))
     print('Rest wrist bend',side,round(bend,1))
 # Exercise individual controls in memory only. Restore the rest pose before all renders.
+def paint_signature(name):
+    ob=b.data.objects[name].evaluated_get(deps)
+    mesh=ob.data
+    rest=mesh.attributes['PaintRest']
+    assert mesh.attributes['PaintBound'].data[0].value>.99
+    uv=mesh.uv_layers['Gouache']
+    assert len(rest.data)==len(mesh.vertices) and len(uv.data)==len(mesh.loops)
+    import numpy as np
+    xyz=np.empty(len(rest.data)*3,dtype=np.float32)
+    st=np.empty(len(uv.data)*2,dtype=np.float32)
+    rest.data.foreach_get('vector',xyz)
+    uv.data.foreach_get('uv',st)
+    assert np.ptp(xyz)>.1 and np.ptp(st)>.02
+    return xyz.tobytes(),st.tobytes()
+check_paint=any(a.name=='Figure' for a in s.view_layers[0].aovs)
+if check_paint:
+    for name in [left,right]:
+        tip=b.data.objects['Bristle | '+name]
+        assert any(mod.type=='ARMATURE' and mod.object==rig for mod in tip.modifiers)
+        assert all(v.groups for v in tip.data.vertices)
+    tree=s.compositing_node_group
+    assert sum(n.bl_idname=='CompositorNodeKuwahara' for n in tree.nodes)==2
+    assert any(l.from_socket.name=='Figure' for l in tree.links)
+    print('PAINT Figure mask, two filters, testing rest coordinates and UVs')
 def test_joint(bone,parts):
     pb=rig.pose.bones[bone]
     original=pb.matrix_basis.copy()
     before=[list(points(n)) for n in parts]
+    if check_paint:paint={n:paint_signature(n) for n in parts}
     try:
         pb.rotation_euler.x+=.075
         b.context.view_layer.update()
@@ -76,6 +101,7 @@ def test_joint(bone,parts):
             delta=max((a-c).length for a,c in zip(ps,points(n)))
             print('Control',bone,n,round(delta,3))
             assert delta>.15
+            if check_paint:assert paint_signature(n)==paint[n],('Paint changed',bone,n)
         if bone=='Hand.R':contact('Stirring paddle',right,.3)
     finally:
         pb.matrix_basis=original

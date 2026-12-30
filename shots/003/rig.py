@@ -69,7 +69,15 @@ def armature():
         for ob in list(s.objects):
             if ob.type!='MESH':continue
             source=ob.parent if ob.name.startswith(('Dab |','Bristle |')) else ob
-            if source.name.startswith(sleeve):
+            if source==hand and ob!=hand:
+                # Transfer weights from the grip to each dry stroke on the knuckles.
+                from mathutils.kdtree import KDTree
+                tree=KDTree(len(pos))
+                for index,point in enumerate(pos):tree.insert(point,index)
+                tree.balance()
+                ids=[tree.find(ob.matrix_world@p.co)[1] for p in ob.data.vertices]
+                for bone,weight in zip(bones,w):assign(ob,bone.name,weight[ids])
+            elif source.name.startswith(sleeve):
                 if ob==source:
                     j=np.arange(len(ob.data.vertices))//16
                     mid=4.9 if side=='R' else 5.9

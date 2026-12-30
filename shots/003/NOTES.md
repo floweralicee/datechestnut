@@ -1,6 +1,6 @@
 # 003 · Predawn
 
-**Review status** — Still 04, awaiting review. Still 01 was rejected as too three-dimensional. The old provisional loop survives in the original checkout, the two original commits and the local blockout copy. This build contains a single posed frame at 24 fps.
+**Review status** — Still 05, awaiting review. Still 01 was rejected as too three-dimensional. The old provisional loop survives in the original checkout, the two original commits and the local blockout copy. This build contains a single posed frame at 24 fps.
 
 The board places the cooking action low, leaving the arc of her back and wedge of space between the bowed head and paddle. The far hand stirs. The near hand keeps the shawl closed. Keep the glass free around her eyes, nose and jaw. The lid is closest. Maintain clear air between the bail and the chopsticks. The lit wall, iron rim and pale millet should lead toward the hand.
 
@@ -42,10 +42,10 @@ The director corrected the role of the concept art. Use it for coloring only. Th
 
 ## Local review files
 
-- renders/review.jpg compares the storyboard, v2 key, third still and current revision.
+- renders/review.jpg compares the storyboard, v2 key, fourth still and current revision.
 - renders/passes.jpg shows clay, environment, grayscale and final color.
 - renders/face.png, grip.png and side.png are alternate inspection angles.
-- renders/revision.jpg compares Stills 03 and 04. renders/still-04 holds the packed scene, beauty, six neutral views under pose, the hand comparison and staging.jpg with both contour overlays. Earlier versions remain in their own folders. Save new versions under separate names.
+- renders/revision.jpg compares Stills 04 and 05. renders/still-05 holds the packed scene, beauty, six neutral views under pose, the hand comparison and staging.jpg with both contour overlays. Earlier versions remain in their own folders. Save new versions under separate names.
 
 ## Painted color study 01 · Morning light
 
@@ -57,4 +57,12 @@ The local study explores a warmer shaft of morning light falling across the stea
 
 The director flagged the lighting and water vapor in study 01. For 003, follow the board's value pattern. Keep the face largely in shadow against the bright paper window and catch the light across the upper edge of the stirring sleeve. The porridge gives off a broad layer of translucent steam that rises into the window light, drifts left and disappears against the room. Reserve the thin, graphic ribbon of fragrance for the later covered pot in panels 031 onward.
 
-The second painting uses cold predawn window light and a small warm reflection at the pot. This is a color proposal for review. Both images and their prompts remain local. No change to Blender.
+The second painting uses cold predawn window light and a small warm reflection at the pot. This is a color proposal for review. Both images and their prompts remain local.
+
+## Still 05 · Blender predawn
+
+The director asked for the painting treatment in Blender. Keep the bowed profile and camera from the board match. Her right hand stirs and her left gathers the red jacket. The small lowered lid is visible through the fringe in this version. The second color study guides the palette and lighting. The scene uses independently authored geometry, meshes for accents and per-material paint. The artwork enters the comparison sheets only.
+
+The first light test shifted the window from blue to silver but left the skin orange. Cooler shadow washes and a small reflection under the chin restored the value separation. The initial steam had a sharp bend. Overlapping low mist and fine curls give the vapor a broader shape between the pot and sill. Softened the radiating folds and the mended elbow. The full-size check exposed a slit beside the placket and a loose thermos bail. Added the dark inner facing and extended the wire behind the flask.
+
+The carried surface coordinates and UVs remain unchanged in the wrist, forearm and digit tests. The paint mask selects the figure separately from the room. The exact silhouette, directional glints and steam are designed for this shot. Screen filtering and hand accents still need playback checks once motion is approved. See renders/still-05/painting.jpg for the comparison with the local study and staging.jpg for the storyboard overlay.

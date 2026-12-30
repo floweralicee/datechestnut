@@ -19,7 +19,8 @@ The reference machine is an M4 Pro with 48 GB unified memory, 20 GPU cores and M
 | accents.py | Fit strokes against evaluated surfaces and parent by hit owner |
 | air.py | Build steam, depth treatment, halation and color falloff |
 | scripts/inspect_scene.py | Inventory scenes, lighting, layers, groups and selected connections |
-| scripts/validate_assets.py | Verify packed data, frame, pot depth and projected prop gap, optionally render alternate views |
+| scripts/validate_assets.py | Verify packing, pot, grip, deforming paint coordinates and compositor, optionally render alternate views |
+| scripts/export_paints.py | Export appendable base materials and paint groups independently of the shot |
 | scripts/compare_renders.py | Create private contact sheets and grayscale checks |
 | staging.py | Position set pieces in world space after the UV and brush bind |
 | scripts/board_check.py | Compare an earlier and current pose with private storyboard contours |
@@ -31,6 +32,15 @@ The reference machine is an M4 Pro with 48 GB unified memory, 20 GPU cores and M
 3. Review at thumbnail and delivery size. Limited sample count introduces variance at thin translucent edges. For Still 01, 32 samples at 1080p took about 52 seconds with six CPU threads. Confirm cost again before any future sequence.
 4. Reopen in a fresh process for validation. Use the FK bones for fitting. The right hand and paddle share a bind pivot and both use Hand.R. The cuff follows the forearm. Test the wrist seam and painted marks again after posing. The far shoulder, face details and drape follow this composition. Camera changes require another fit check. Fine paint currently follows rigid parents. Steam uses shaped translucent strips and has no animation.
 5. Stage named scripts and notes, check the index, then compare the pushed SHA with local HEAD. Never stage assets, references, caches, working scenes or footage.
+
+## Repeating the paint treatment
+
+Use the two groups in the local Predawn-05 library. The shared scumble controls grain direction, pigment load and tilt. The edge group adds a cool, broken accent where the form turns toward the window. Keep it low on skin. Its light vector is world-space and tuned to 003. Retune for each lighting direction. Work at the scale used in this set or adjust grain frequency.
+
+1. The base swatches use object coordinates by default. For a deforming surface, add the point attributes PaintRest (vector of local mesh positions) and PaintBound (float of 1) in the bind pose. See bind_grain in build.py. The UV layer Gouache carries form-specific color. Bind before the armature. The shot’s hand accents take their weights from the nearest grip vertices.
+2. Set the Figure value AOV on the principal character materials. In air.py the depth mix softens the set. The Figure pass selects a smaller filter with uniformity 16 to hold the lid of the eye and the fingers. Render both 50% and 100% to judge the strokes. The size scales with output resolution.
+3. Adjust the overlapping steam surfaces in collection 03c. Their density tapers at the edges and noise breaks up the curls. Preserve the lighter area above the porridge and the negative space between the plume and profile. The sheaves of light and steam were built for the shot camera. Inspect after reframing.
+4. After appending the library to a new file, save and reopen. The eight base materials and two groups should load with marks.png and fibres.png packed. The shot’s wash textures belong with the character and set. The library excludes them.
 
 ## Local tool check
 

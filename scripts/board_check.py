@@ -7,7 +7,7 @@ r=d/'renders'
 board=Image.open(d/'refs/shot.jpg').convert('RGB').resize((1920,1080),Image.Resampling.LANCZOS)
 def load(path):
     return Image.open(path).convert('RGB').resize(board.size,Image.Resampling.LANCZOS)
-old=load(r/'still-03/003.png')
+old=load(r/'still-04/003.png')
 new=load(d/'build/003.png')
 # Dark board contours on a white ground form the overlay. Private output only.
 from PIL import ImageFilter,ImageChops
@@ -20,7 +20,7 @@ if __name__=='__main__':
     target=Image.new('RGB',(1592,1316),'#171623')
     pen=ImageDraw.Draw(target)
     font=ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc',21)
-    for i,(title,pic) in enumerate([('003     Storyboard',board),('04     Revised staging',new),('03     Prior pose with board contours',trace(old)),('04     Revised pose with board contours',trace(new))]):
+    for i,(title,pic) in enumerate([('003     Storyboard',board),('05     Predawn',new),('04     Prior pose with board contours',trace(old)),('05     Predawn with board contours',trace(new))]):
         x=20+(i%2)*788
         y=17+(i//2)*650
         pen.text((x,y),title,font=font,fill='#f5e9de')
