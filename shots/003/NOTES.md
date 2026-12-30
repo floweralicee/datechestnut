@@ -46,3 +46,9 @@ The director corrected the role of the concept art. Use it for coloring only. Th
 - renders/passes.jpg shows clay, environment, grayscale and final color.
 - renders/face.png, grip.png and side.png are alternate inspection angles.
 - renders/revision.jpg compares Stills 03 and 04. renders/still-04 holds the packed scene, beauty, six neutral views under pose, the hand comparison and staging.jpg with both contour overlays. Earlier versions remain in their own folders. Save new versions under separate names.
+
+## Painted color study 01 · Morning light
+
+The director requested a single 2D image before more Blender work. Use panel 003 for the staging, 004 for the expression and the left figure in the mother sheet for her 1975 appearance. Panels 001–002 establish the village and smoking chimney. Here she holds a red jacket loosely over her shoulders as she stirs, before she brushes her hair aside and before the date and chestnut go in. Panels 025–030 show her laying the jacket over the covered pot.
+
+The local study explores a warmer shaft of morning light falling across the steam. The jacket reads much like a shawl from the side. This is a visual option for review. It leaves the existing predawn lighting plan and Blender files intact. The image and generation prompt are local in renders/color-study-01.
