@@ -52,3 +52,9 @@ The director corrected the role of the concept art. Use it for coloring only. Th
 The director requested a single 2D image before more Blender work. Use panel 003 for the staging, 004 for the expression and the left figure in the mother sheet for her 1975 appearance. Panels 001–002 establish the village and smoking chimney. Here she holds a red jacket loosely over her shoulders as she stirs, before she brushes her hair aside and before the date and chestnut go in. Panels 025–030 show her laying the jacket over the covered pot.
 
 The local study explores a warmer shaft of morning light falling across the steam. The jacket reads much like a shawl from the side. This is a visual option for review. It leaves the existing predawn lighting plan and Blender files intact. The image and generation prompt are local in renders/color-study-01.
+
+## Painted color study 02 · Predawn and steam
+
+The director flagged the lighting and water vapor in study 01. For 003, follow the board's value pattern. Keep the face largely in shadow against the bright paper window and catch the light across the upper edge of the stirring sleeve. The porridge gives off a broad layer of translucent steam that rises into the window light, drifts left and disappears against the room. Reserve the thin, graphic ribbon of fragrance for the later covered pot in panels 031 onward.
+
+The second painting uses cold predawn window light and a small warm reflection at the pot. This is a color proposal for review. Both images and their prompts remain local. No change to Blender.
