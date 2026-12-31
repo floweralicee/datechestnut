@@ -112,3 +112,11 @@ Review the five stages in playblasts/story/stages.jpg, the cuts in beats.jpg and
 ## Five-second showcase · Longer holds
 
 The director found the two opening images too brief to read. The new edit holds the storyboard full screen on frames 1–36 and the predawn concept on 37–72. Each gets 1.5 seconds. Frames 73–120 restore the complete clay, grid and paint reveal, including the initial draw back and the accelerating push at the cut. The acting test remains two seconds. The editable sequence and review sheets are in playblasts/reel. Both original cuts remain available.
+
+## Kitchen concepts · Three camera positions
+
+The director requested three painted views of the same moment before further Blender work. See local renders/concept-angles-01 for 003-front.png, 003-left.png, 003-right.png and prompts.txt. Directions are relative to Mom. These are exploratory paintings for review. No set or rig changes.
+
+Panel 003 establishes the left profile, 004 the bowed face, 006 the overhead arrangement and 008 the view from behind. From the front, her right hand stirs on screen left and her left hand holds the red jacket on screen right. The lid, mug and flask are at her left end of the counter. The buns, small bowl, chopsticks and cold paper window are at her right end. The interior opening faces the sleeping room across the stove. The view from her right looks back from the window toward the dim end of the room.
+
+The doorway placement, patches of paper and bedding seen through the opening are proposals for surfaces outside panel 003. The paintings differ in the mug handle orientation, the spacing of the crockery and the apparent paddle width. Resolve the exact placements from the boards before building. Keep the restrained steam, blue window light and small pool of warmth in the porridge.
