@@ -4,18 +4,34 @@ from PIL import Image,ImageDraw,ImageChops,ImageStat
 import json,shutil,subprocess,sys
 
 root=Path(__file__).resolve().parents[1]/'shots/003'
-showcase=sys.argv[1:]==['--showcase']
+story=sys.argv[1:]==['--story']
+showcase=story or sys.argv[1:]==['--showcase']
 paint=root/'playblasts/take-02'
-take=root/'playblasts/showcase' if showcase else paint
+if story:
+    take,version,finish=paint.parent/'story','Storyboard-to-Paint',38
+elif showcase:
+    take,version,finish=paint.parent/'showcase','Breakdown',32
+else:
+    take,version=paint,'Take02'
 png=take/'frames'
-movie=take/('DateChestnut-003-Breakdown.mp4' if showcase else 'DateChestnut-003-Take02.mp4')
+movie=take/f'DateChestnut-003-{version}.mp4'
+if story:
+    # Hold each packed reference for eight frames. Check for a misplaced
+    # cut, incorrect scale, or missing art before duplicating either card.
+    for f,art in [(1,root/'refs/shot.jpg'),(9,root/'renders/color-study-02/DateChestnut-003-Predawn.png')]:
+        image=png/f'{f:04}.png'
+        with Image.open(image) as still, Image.open(art) as ref:
+            delta=ImageChops.difference(still.convert('RGB'),ref.convert('RGB').resize((960,540)))
+            assert max(ImageStat.Stat(delta).mean)<4,(f,'Opening image mismatch')
+        for j in range(f+1,f+8):
+            shutil.copyfile(image,png/f'{j:04}.png')
 if showcase:
-    # The paint wipe is complete at 32. Check the compositor against the
-    # original animation, then keep the remaining preview frames untouched.
-    with Image.open(png/'0032.png') as a, Image.open(paint/'frames/0032.png') as c:
+    # Check the handoff, then keep the remaining preview frames untouched.
+    name=f'{finish:04}.png'
+    with Image.open(png/name) as a, Image.open(paint/'frames'/name) as c:
         delta=ImageChops.difference(a.convert('RGB'),c.convert('RGB'))
         assert max(hi for lo,hi in delta.getextrema())<=2,'Check frame alignment and color settings'
-    for f in range(33,49):
+    for f in range(finish+1,49):
         name=f'{f:04}.png'
         shutil.copyfile(paint/'frames'/name,png/name)
 for frame in range(1,49):
@@ -60,10 +76,14 @@ changes((350,308,579,468))
 changes((260,288,378,416))
 changes((494,80,690,246))
 samples=(1,6,9,11,13,17,21,24,27,30,37,48) if showcase else (1,8,15,19,23,26,31,37,41,44,46,48)
+if story:samples=(1,8,9,16,17,19,24,27,32,35,37,38,41,45,48)
 sheet([(f'Frame {i}',frames[i-1]) for i in samples],384,3,'beats.jpg')
 if showcase:
-    sheet([('Clay',frames[2]),('Control mesh',frames[16]),('Paint',frames[-1])],480,3,'stages.jpg')
-    for f in range(32,49):
+    if story:
+        sheet([(name,frames[f-1]) for name,f in [('Storyboard',1),('Concept art',9),('Clay',19),('Control mesh',29),('Paint',48)]],336,5,'stages.jpg')
+    else:
+        sheet([('Clay',frames[2]),('Control mesh',frames[16]),('Paint',frames[-1])],480,3,'stages.jpg')
+    for f in range(finish,49):
         with Image.open(paint/'frames'/f'{f:04}.png') as reference:
             diff=ImageChops.difference(frames[f-1],reference.convert('RGB'))
             assert max(ImageStat.Stat(diff).mean)<4,(f,'Check encoded finish')

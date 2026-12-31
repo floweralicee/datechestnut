@@ -56,6 +56,20 @@ python3 scripts/playblast.py --showcase
 
 Edit the two keyed Value nodes in the compositor to change wipe timing. The mask uses corner UV distances to the original quad boundaries, before smoothing. The display reduces edge contrast on dense surfaces and omits small details and non-quad caps. The packager checks frame 32 against Take 02 and copies 33–48 directly from the painted preview. If the paint transition ends later, update this handoff too.
 
+### Storyboard to paint
+
+The five-stage version opens on panel 003 and the second predawn concept painting. The moving model enters at frame 17 of Take 02. The compositor packs the two private stills from `shots/003/refs/shot.jpg` and `shots/003/renders/color-study-02/DateChestnut-003-Predawn.png`. Keep the sibling `take-02/frames` directory for the animated paint sequence.
+
+```sh
+PASS=story ./build.sh
+STORY=shots/003/playblasts/story/003-story.blend
+"$BLENDER" -b -Y "$STORY" --python-exit-code 1 -P scripts/validate_assets.py
+"$BLENDER" -b -Y "$STORY" -f 1,9,17..38
+python3 scripts/playblast.py --story
+```
+
+The packager holds frames 1 and 9 for eight frames each, then uses the moving render and switches to the original painted frames after 38. If you edit the cut points in Blender, render the full sequence and update the packaging and validation timings. Review `playblasts/story/DateChestnut-003-Storyboard-to-Paint.mp4` and `stages.jpg` locally.
+
 ## Reusing the paint
 
 The export command creates `assets/materials/Predawn-05.blend`. Append its materials or node groups into Blender. The eight base materials use local coordinates on rigid props. For deformation, capture PaintRest and PaintBound before skinning as shown in build.py. The separate light group accepts the painted color, the broken normal and an edge strength. The shot file includes UV washes tailored to this pose. For another character or prop paint a new wash to suit the form. See [production notes](docs/production-pipeline.md) for the lighting and compositing controls.

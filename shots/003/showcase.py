@@ -1,15 +1,17 @@
 """Build the two-second clay / control cage / painted take reveal in Blender."""
 import bpy as b
+import os
 from pathlib import Path
 import numpy as np
 
 s=b.context.scene
 source=Path(b.data.filepath).parent
-dest=source.parent/'showcase'
+story=os.getenv('PASS')=='story'
+dest=source.parent/('story' if story else 'showcase')
 (dest/'frames').mkdir(parents=True,exist_ok=True)
 assert (s.frame_start,s.frame_end,s.render.fps)==(1,48,24)
 assert all((source/'frames'/f'{i:04}.png').is_file() for i in range(1,49))
-s.name='003 • From clay to paint'
+s.name='003 • From board to paint' if story else '003 • From clay to paint'
 s.frame_set(1)
 s.render.filepath='//frames/'
 s.render.resolution_percentage=50
@@ -181,17 +183,42 @@ def sweep(start,end,x,y,label):
     wire(t,-.008,mask,1)
     wire(t,.008,mask,2)
     return mask.outputs[0]
-to_grid=sweep(6,15,-600,245,'01 • Clay to wire')
-to_paint=sweep(20,32,-600,-180,'02 • Wire to paint')
+grid,paint=((22,27),(32,38)) if story else ((6,15),(20,32))
+to_grid=sweep(*grid,-600,245,'01 • Clay to wire')
+to_paint=sweep(*paint,-600,-180,'02 • Wire to paint')
+one=mix(to_grid,image,mesh,56,535,'Gray to control mesh')
+two=mix(to_paint,one,film.outputs['Image'],352,350,'Paint reveal')
+markers=[(17 if story else 1,'Gray clay'),(grid[1],'Control mesh'),(paint[1],'Painted shot')]
+if story:
+    shot=source.parents[1]
+    def card(path,name,y):
+        art=node(t,'CompositorNodeImage',35,y,name)
+        art.image=b.data.images.load(str(path),check_existing=False)
+        art.image.pack()
+        fit=node(t,'CompositorNodeScale',270,y,'Fill camera frame')
+        fit.inputs['Type'].default_value='Render Size'
+        fit.inputs['Frame Type'].default_value='Crop'
+        wire(t,art.outputs['Image'],fit,0)
+        return fit.outputs[0]
+    def cut(frame,x,y):
+        switch=node(t,'ShaderNodeValue',x,y,'Cut • '+str(frame))
+        for i,value in [(frame-1,0.),(frame,1.)]:
+            switch.outputs[0].default_value=value
+            switch.outputs[0].keyframe_insert(data_path='default_value',frame=i)
+        return switch.outputs[0]
+    board=card(shot/'refs/shot.jpg','Panel 003',-790)
+    study=card(shot/'renders/color-study-02/DateChestnut-003-Predawn.png','Predawn study',-1280)
+    intro=mix(cut(9,485,-580),board,study,695,-670,'Board to concept')
+    two=mix(cut(17,710,510),intro,two,960,330,'Cut to moving model')
+    markers[:0]=[(1,'Storyboard'),(9,'Concept art')]
 for layer_anim in t.animation_data.action.layers:
     for strip in layer_anim.strips:
         for bag in strip.channelbags:
             for curve in bag.fcurves:
                 for pt in curve.keyframe_points:pt.interpolation='LINEAR'
-one=mix(to_grid,image,mesh,56,535,'Gray to control mesh')
-two=mix(to_paint,one,film.outputs['Image'],352,350,'Paint reveal')
-wire(t,two,node(t,'NodeGroupOutput',620,350),0)
-for frame,title in [(1,'Gray clay'),(15,'Control mesh'),(32,'Painted shot')]:
+wire(t,two,node(t,'NodeGroupOutput',1220 if story else 620,350),0)
+for frame,title in markers:
     s.timeline_markers.new(title,frame=frame)
 s.frame_set(1)
-b.ops.wm.save_as_mainfile(filepath=str(dest/'003-breakdown.blend'),relative_remap=False)
+filename='003-story.blend' if story else '003-breakdown.blend'
+b.ops.wm.save_as_mainfile(filepath=str(dest/filename),relative_remap=False)

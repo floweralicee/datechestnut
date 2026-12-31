@@ -85,8 +85,12 @@ check_paint=not showcase and any(a.name=='Figure' for a in s.view_layers[0].aovs
 if showcase:
     tree=s.compositing_node_group
     assert any(l.from_socket.name=='Cage' for l in tree.links)
-    clip=next(n for n in tree.nodes if n.bl_idname=='CompositorNodeImage')
-    assert clip.image.source=='SEQUENCE' and clip.frame_duration==48
+    images=[n.image for n in tree.nodes if n.bl_idname=='CompositorNodeImage']
+    clip=next(n for n in tree.nodes if n.bl_idname=='CompositorNodeImage' and n.image.source=='SEQUENCE')
+    assert clip.frame_duration==48
+    if s.timeline_markers.get('Storyboard'):
+        assert {i.name for i in images if i.source=='FILE'}=={'shot.jpg','DateChestnut-003-Predawn.png'}
+        assert [s.timeline_markers[n].frame for n in ('Storyboard','Concept art','Gray clay','Control mesh','Painted shot')]==[1,9,17,27,38]
     assert clip.frame_start==1 and clip.frame_offset==0 and not clip.use_cyclic
     path=Path(b.path.abspath(clip.image.filepath))
     assert all(path.with_name(f'{i:04}.png').is_file() for i in range(1,49))

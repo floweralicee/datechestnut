@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
-if [ "${PASS:-}" = showcase ]; then
+if [ "${PASS:-}" = showcase ] || [ "${PASS:-}" = story ]; then
     exec "${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}" -b -t 6 --factory-startup -Y shots/003/playblasts/take-02/003-stir.blend --python-exit-code 1 -P shots/003/showcase.py
 fi
 if [ "${PASS:-}" = acting ]; then

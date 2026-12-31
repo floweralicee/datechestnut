@@ -102,3 +102,9 @@ The [twelve principles from Thomas and Johnston](https://evl.uic.edu/datsoupi/25
 The director requested a two-second demonstration of the gray model, polygon grid and painted action. Use the very same frames as Take 02. A diagonal sweep introduces the mesh on 6–15 and reveals the painted pass on 20–32. After the first lighting test, brighten the window in clay and reduce the contrast of background lines so the face, jacket and sleeve remain the focus. Keep the final push clear of overlays. The display emphasizes quad edges on the actual moving surfaces. The dense fingertips and small details are quieter. The clip has no titles or audio.
 
 The local showcase directory holds the separate compositor scene, movie and review sheets. The relative input sequence lives in take-02/frames. Preserve that folder when moving the Blender file. This presentation uses preview renders. It does not change the acting take or its approval status.
+
+## Showcase revision · Storyboard and concept opening
+
+The director asked to start with the storyboard and concept art. The new two-second edit uses the original panel on 1–8 and the second predawn color study on 9–16. The two drawings differ slightly in the profile and grip. Cut cleanly between them to avoid a double image. Keep the staging and timing of Take 02 from frame 17 onward. The moving gray model gives way to the control grid on 22–27 and the painted shot on 32–38, leaving the last push unobstructed. The original showcase remains available.
+
+Review the five stages in playblasts/story/stages.jpg, the cuts in beats.jpg and the full-speed preview in DateChestnut-003-Storyboard-to-Paint.mp4. This version is for review.
