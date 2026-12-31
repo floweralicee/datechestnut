@@ -1,6 +1,6 @@
 # 003 · Predawn
 
-**Review status** — Take 01, two-second motion trial for review. Still 01 was rejected as too three-dimensional. The old provisional loop survives in the original checkout, the two original commits and the local blockout copy. The original Still 05 remains unchanged. The motion test is a separate Blender file.
+**Review status** — Take 02, two-second motion trial for review. Still 01 was rejected as too three-dimensional. The old provisional loop survives in the original checkout, the two original commits and the local blockout copy. The original Still 05 remains unchanged. The motion test is a separate Blender file.
 
 The board places the cooking action low, leaving the arc of her back and wedge of space between the bowed head and paddle. The far hand stirs. The near hand keeps the shawl closed. Keep the glass free around her eyes, nose and jaw. The lid is closest. Maintain clear air between the bail and the chopsticks. The lit wall, iron rim and pale millet should lead toward the hand.
 
@@ -76,3 +76,23 @@ At the first extended reach the far sleeve broke through the jacket and the near
 The blade reaches the far side in depth on 15, turns leftmost on 22 and passes nearest the camera on 38. The hand and paddle share the same bone rotation. The arm channels are FK after solving the two-link reach. The left fingers stay closed. Steam uses mesh shape keys and moving texture coordinates. The wake uses keyed crescent highlights at the shaft. If you change the wrist path, update the wake and far hem timing too.
 
 Review playblasts/take-01/003-stir.blend and the accompanying MP4. The neutral frame 22 checks live in pose-22. Review the grip in contact.jpg and the silhouette in values.jpg. This is a silent playblast for the locked shot. Keep the full production render on hold.
+
+## Take 02 · Cut on the push
+
+The director asked for a gentle start, weight in the stirring and an ending in strong action. The previous release led back to the starting silhouette. In this two-second trial Mom draws back a little through frame 8, stirs around the far side at 19, turns at 23–24 and gathers for the stronger stroke at 37–41. The rib cage starts forward before the wrist. The paddle catches briefly and accelerates through the cut. Keys at 49–52 control the slope of the visible curves. Stop playback at 48.
+
+The first test obscured the grip with steam on the final push. The revised vapor parts slightly over the pot, and the wake stretches behind the blade with speed. Preserve the arm lengths and the quiet gaze. The closed left hand travels with the chest. The free hem follows a few frames later.
+
+The spacing test projects the paddle where it meets the porridge. Take 01 moved 0.26 pixels on the last step at 960 × 540. Take 02 moved 10.86 pixels on that step, close to its 11.11 peak. These are screen distances, not physical force measurements. The new validator checks the slow preparation, faster first arc and continuing final movement alongside the contact checks. Inspect the pose-48 neutral angles and compare the two exits in ending.jpg.
+
+### Animation references and decisions
+
+The [twelve principles from Thomas and Johnston](https://evl.uic.edu/datsoupi/251_15/docs/12AnimationPrinciples.pdf) and [Lasseter's application to keyframe animation](https://users.cs.northwestern.edu/~animation/Lasseter_1987.pdf) informed this trial.
+
+| Principles | Application in 003 |
+| --- | --- |
+| Anticipation, slow in and slow out, timing | Draw the grip back a few pixels. Ease through the first turn and accelerate into the last push. |
+| Staging, solid drawing, appeal | Keep the hand clear of the steam, test the grip from behind and preserve the bowed head and small smile. |
+| Straight ahead and pose to pose, arcs | Set the acting poses first. Review successive in-betweens along the oval in pot space. |
+| Follow through and overlap, secondary action | Let the head and free hem trail the chest. Keep the wake and steam subordinate to the hand. |
+| Squash and stretch, exaggeration | Compress and spread the wake while keeping the wooden paddle rigid. Deepen the last lean and widen the last few spacings. |

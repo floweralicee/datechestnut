@@ -115,6 +115,7 @@ for side,part in [('L',left),('R',right)]:
 if s.frame_end==48:
     assert s.render.fps_base==1 and s.frame_start==1
     strokes=[]
+    waterline=[]
     for frame in range(1,49):
         s.frame_set(frame)
         paddle,vertices=surface('Stirring paddle')
@@ -122,6 +123,15 @@ if s.frame_end==48:
         wrist=rig.pose.bones['Hand.R'].head
         print('STIR',frame,*[round(x,3) for x in (*low,*wrist)],flush=True)
         strokes.append(tuple(low))
+        # Measure the shaft where it enters the food. The lowest vertex
+        # changes with wrist angle and can give a misleading speed spike.
+        pb=rig.pose.bones['Hand.R']
+        matrix=rig.matrix_world@pb.matrix@pb.bone.matrix_local.inverted()
+        center=matrix@Vector((468,0,63.2785))
+        axis=matrix.to_3x3()@Vector((.385,0,.923))
+        hit=center+axis*((-10.55-center.z)/axis.z)
+        uv=project(s,s.camera,hit)
+        waterline.append(Vector((960*uv.x,540*(1-uv.y))))
         assert bottom<low.z<rim-5
         assert max(((p.x-dish.location.x)/dish.dimensions.x)**2+
                    ((p.y-dish.location.y)/dish.dimensions.y)**2
@@ -136,6 +146,13 @@ if s.frame_end==48:
         contact('Selvedge',left,.7)
         for sleeve in ('Near sleeve','Turned cuff','Far sleeve'):
             for cloth in (wrap,'Bound hem','Jacket • inner return'):contact(cloth,sleeve)
+    travel=[(q-p).length for p,q in zip(waterline,waterline[1:])]
+    print('Shaft speed at soup level (pixels/frame in 960 field)',[round(dx,2) for dx in travel])
+    if s.timeline_markers.get('Cut on force'):
+        assert max(travel[:7])<max(travel[9:24])<max(travel[-4:])
+        assert travel[-1]>.8*max(travel) and waterline[-1].x<waterline[-2].x
+        assert waterline[-1].x<min(p.x for p in waterline[:37])
+        print('Take 02 • eased start and exit in motion verified')
     print('Motion checked',len(strokes), 'blade extremes',[(min(a),max(a)) for a in zip(*strokes)])
     s.frame_set(1)
 if os.getenv('ANGLES'):

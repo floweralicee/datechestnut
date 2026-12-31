@@ -1,12 +1,12 @@
 """Package the 003 acting test and inspect decoded frames in presentation order."""
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageChops,ImageStat
-import json,subprocess
+import json,subprocess,sys
 
 root=Path(__file__).resolve().parents[1]/'shots/003'
-take=root/'playblasts/take-01'
+take=root/'playblasts/take-02'
 png=take/'frames'
-movie=take/'DateChestnut-003-2s.mp4'
+movie=take/'DateChestnut-003-Take02.mp4'
 for frame in range(1,49):
     with Image.open(png/f'{frame:04}.png') as still:
         assert still.size==(960,540)
@@ -48,8 +48,47 @@ changes((0,310,196,540))
 changes((350,308,579,468))
 changes((260,288,378,416))
 changes((494,80,690,246))
-sheet([(f'Frame {i}',frames[i-1]) for i in (1,7,13,19,22,24,29,33,37,41,45,48)],384,3,'beats.jpg')
+sheet([(f'Frame {i}',frames[i-1]) for i in (1,8,15,19,23,26,31,37,41,44,46,48)],384,3,'beats.jpg')
 sheet([(str(i+1),im.crop((340,297,632,467))) for i,im in enumerate(frames)],221,6,'contact.jpg')
 if (root/'refs/shot.jpg').exists():
     board=Image.open(root/'refs/shot.jpg').convert('L').resize((320,180))
-    sheet([('Panel 003',board)]+[(str(f),frames[f-1].convert('L')) for f in (1,19,22,37,48)],320,2,'values.jpg')
+    sheet([('Panel 003',board)]+[(str(f),frames[f-1].convert('L')) for f in (1,19,23,37,48)],320,2,'values.jpg')
+
+def compare_exits(logs):
+    from PIL import ImageFont
+    r=take.parent
+    bg='#161625'
+    fg='#f4ebdf'
+    cool='#9eb6ed'
+    warm='#ffb480'
+    im=Image.new('RGB',(1280,715),bg)
+    draw=ImageDraw.Draw(im)
+    def write(x,y,t,sz,color=fg):
+        draw.text((x,y),t,font=ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc',sz),fill=color)
+    write(40,22,'003     /     The last push',34)
+    write(1005,30,'48 FRAMES    •    24 FPS',17,cool)
+    for j,(label,color) in enumerate([('Take 01     /     Return to rest',cool),('Take 02     /     Cut during the push',warm)]):
+        x=40+610*j
+        write(x,83,label,22,color)
+        pic=Image.open(r/f'take-0{j+1}'/'frames/0048.png')
+        im.paste(pic.crop((230,48,890,482)).resize((590,388),Image.Resampling.LANCZOS),(x,120))
+    write(40,529,'Paddle travel at the surface',21)
+    write(1003,531,'Pixels per frame at 540p',17,'#cbc8d9')
+    for d in [0,6,12]:
+        y=663-7*d
+        draw.line((76,y,1230,y),fill='#39384c')
+        write(40,y-9,str(d),15)
+    for f in (2,8,16,24,32,40,48):
+        x=76+(f-2)*25
+        write(x-7,677,str(f),15)
+    for j,(log,col) in enumerate(zip(logs,(cool,warm))):
+        data=json.loads(next(s[s.index('['):] for s in Path(log).read_text().splitlines() if s.startswith('Shaft speed')))
+        pts=[(76+i*25,663-7*v) for i,v in enumerate(data)]
+        draw.line(pts,fill=col,width=3,joint='curve')
+        for x,y in pts:draw.ellipse((x-2,y-2,x+2,y+2),fill=col)
+        x,y=pts[-1]
+        draw.ellipse((x-5,y-5,x+5,y+5),fill=col)
+    im.save(r/'take-02/ending.jpg',quality=96)
+
+if len(sys.argv)==3:
+    compare_exits(sys.argv[1:])

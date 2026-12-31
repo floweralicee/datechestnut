@@ -1,6 +1,6 @@
 # A Date and a Chestnut
 
-Shot 003 is a still-frame look-development test in Blender 5.3.1. The director requested a two-second acting test using Still 05. The playblast awaits review.
+Shot 003 is a two-second acting study in Blender 5.3.1 built from Still 05. Take 02 awaits review.
 
 ## Rebuild
 
@@ -25,18 +25,20 @@ Open `shots/003/build/003.blend` and use F12 for the lit still. Solid mode only 
 
 ## Two-second motion test
 
-Open the private `shots/003/playblasts/take-01/DateChestnut-003-2s.mp4` to review the action. The companion `003-stir.blend` contains the editable keys. Save any manual changes under `shots/003/work` before rebuilding. The commands below replace generated take-01 files.
+Open the private `shots/003/playblasts/take-02/DateChestnut-003-Take02.mp4` to review the action. The companion `003-stir.blend` contains the editable keys. Save any manual changes under `shots/003/work` before rebuilding. The commands below replace generated take-02 files. Take 01 is archived locally and its source is available at e69fe75.
 
 ```sh
 PASS=acting ./build.sh
-TAKE=shots/003/playblasts/take-01/003-stir.blend
+TAKE=shots/003/playblasts/take-02/003-stir.blend
 "$BLENDER" -b -Y "$TAKE" --python-exit-code 1 -P scripts/validate_assets.py
-POSE_FRAME=22 "$BLENDER" -b -Y "$TAKE" --python-exit-code 1 -P scripts/study_pose.py
-"$BLENDER" -b -Y "$TAKE" -f 1,19,22,37,48
+POSE_FRAME=48 "$BLENDER" -b -Y "$TAKE" --python-exit-code 1 -P scripts/study_pose.py
+"$BLENDER" -b -Y "$TAKE" -f 1,19,23,37,41,45,48
 # Inspect these poses before generating the remaining preview frames.
-"$BLENDER" -b -Y "$TAKE" -f 2..18,20..21,23..36,38..47
+"$BLENDER" -b -Y "$TAKE" -f 2..18,20..22,24..36,38..40,42..44,46..47
 python3 scripts/playblast.py
 ```
+
+To regenerate the ending comparison, save the output of the current validate_assets.py on both packed takes to two local log files. Run `python3 scripts/playblast.py .local/take01.log .local/take02.log` with the corresponding paths. This adds the two final poses and measured paddle travel to ending.jpg. Leave the controls after the cut intact so the paddle is still moving at frame 48.
 
 The acting build starts from the local packed Still 05. On a clean checkout first run the still build, then use `STILL=shots/003/build/003.blend PASS=acting ./build.sh`. FFmpeg and FFprobe are needed for the review movie. The private storyboard is optional for the grayscale sheet.
 
