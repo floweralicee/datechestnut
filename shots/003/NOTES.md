@@ -96,3 +96,9 @@ The [twelve principles from Thomas and Johnston](https://evl.uic.edu/datsoupi/25
 | Straight ahead and pose to pose, arcs | Set the acting poses first. Review successive in-betweens along the oval in pot space. |
 | Follow through and overlap, secondary action | Let the head and free hem trail the chest. Keep the wake and steam subordinate to the hand. |
 | Squash and stretch, exaggeration | Compress and spread the wake while keeping the wooden paddle rigid. Deepen the last lean and widen the last few spacings. |
+
+## Showcase · Take 02 process
+
+The director requested a two-second demonstration of the gray model, polygon grid and painted action. Use the very same frames as Take 02. A diagonal sweep introduces the mesh on 6–15 and reveals the painted pass on 20–32. After the first lighting test, brighten the window in clay and reduce the contrast of background lines so the face, jacket and sleeve remain the focus. Keep the final push clear of overlays. The display emphasizes quad edges on the actual moving surfaces. The dense fingertips and small details are quieter. The clip has no titles or audio.
+
+The local showcase directory holds the separate compositor scene, movie and review sheets. The relative input sequence lives in take-02/frames. Preserve that folder when moving the Blender file. This presentation uses preview renders. It does not change the acting take or its approval status.

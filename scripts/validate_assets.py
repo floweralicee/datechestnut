@@ -80,7 +80,21 @@ def paint_signature(name):
     uv.data.foreach_get('uv',st)
     assert np.ptp(xyz)>.1 and np.ptp(st)>.02
     return xyz.tobytes(),st.tobytes()
-check_paint=any(a.name=='Figure' for a in s.view_layers[0].aovs)
+showcase=any(a.name=='Cage' for a in s.view_layers[0].aovs)
+check_paint=not showcase and any(a.name=='Figure' for a in s.view_layers[0].aovs)
+if showcase:
+    tree=s.compositing_node_group
+    assert any(l.from_socket.name=='Cage' for l in tree.links)
+    clip=next(n for n in tree.nodes if n.bl_idname=='CompositorNodeImage')
+    assert clip.image.source=='SEQUENCE' and clip.frame_duration==48
+    assert clip.frame_start==1 and clip.frame_offset==0 and not clip.use_cyclic
+    path=Path(b.path.abspath(clip.image.filepath))
+    assert all(path.with_name(f'{i:04}.png').is_file() for i in range(1,49))
+    for name in (left,right,wrap,'Stirring paddle','Far sleeve','Mother | facial planes'):
+        ob=s.objects[name]
+        assert all(ob.data.uv_layers.get(k) for k in ('Cage A','Cage B'))
+        assert all(m.uv_smooth=='NONE' for m in ob.modifiers if m.type=='SUBSURF')
+    print('SHOWCASE Quad coordinates, edge mask and 48 source frames checked')
 if check_paint:
     for name in [left,right]:
         tip=b.data.objects['Bristle | '+name]

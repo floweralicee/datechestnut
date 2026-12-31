@@ -1,12 +1,23 @@
 """Package the 003 acting test and inspect decoded frames in presentation order."""
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageChops,ImageStat
-import json,subprocess,sys
+import json,shutil,subprocess,sys
 
 root=Path(__file__).resolve().parents[1]/'shots/003'
-take=root/'playblasts/take-02'
+showcase=sys.argv[1:]==['--showcase']
+paint=root/'playblasts/take-02'
+take=root/'playblasts/showcase' if showcase else paint
 png=take/'frames'
-movie=take/'DateChestnut-003-Take02.mp4'
+movie=take/('DateChestnut-003-Breakdown.mp4' if showcase else 'DateChestnut-003-Take02.mp4')
+if showcase:
+    # The paint wipe is complete at 32. Check the compositor against the
+    # original animation, then keep the remaining preview frames untouched.
+    with Image.open(png/'0032.png') as a, Image.open(paint/'frames/0032.png') as c:
+        delta=ImageChops.difference(a.convert('RGB'),c.convert('RGB'))
+        assert max(hi for lo,hi in delta.getextrema())<=2,'Check frame alignment and color settings'
+    for f in range(33,49):
+        name=f'{f:04}.png'
+        shutil.copyfile(paint/'frames'/name,png/name)
 for frame in range(1,49):
     with Image.open(png/f'{frame:04}.png') as still:
         assert still.size==(960,540)
@@ -48,7 +59,14 @@ changes((0,310,196,540))
 changes((350,308,579,468))
 changes((260,288,378,416))
 changes((494,80,690,246))
-sheet([(f'Frame {i}',frames[i-1]) for i in (1,8,15,19,23,26,31,37,41,44,46,48)],384,3,'beats.jpg')
+samples=(1,6,9,11,13,17,21,24,27,30,37,48) if showcase else (1,8,15,19,23,26,31,37,41,44,46,48)
+sheet([(f'Frame {i}',frames[i-1]) for i in samples],384,3,'beats.jpg')
+if showcase:
+    sheet([('Clay',frames[2]),('Control mesh',frames[16]),('Paint',frames[-1])],480,3,'stages.jpg')
+    for f in range(32,49):
+        with Image.open(paint/'frames'/f'{f:04}.png') as reference:
+            diff=ImageChops.difference(frames[f-1],reference.convert('RGB'))
+            assert max(ImageStat.Stat(diff).mean)<4,(f,'Check encoded finish')
 sheet([(str(i+1),im.crop((340,297,632,467))) for i,im in enumerate(frames)],221,6,'contact.jpg')
 if (root/'refs/shot.jpg').exists():
     board=Image.open(root/'refs/shot.jpg').convert('L').resize((320,180))

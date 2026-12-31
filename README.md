@@ -42,6 +42,20 @@ To regenerate the ending comparison, save the output of the current validate_ass
 
 The acting build starts from the local packed Still 05. On a clean checkout first run the still build, then use `STILL=shots/003/build/003.blend PASS=acting ./build.sh`. FFmpeg and FFprobe are needed for the review movie. The private storyboard is optional for the grayscale sheet.
 
+## Two-second process showcase
+
+The local `shots/003/playblasts/showcase/DateChestnut-003-Breakdown.mp4` shows clay, the control mesh and the painted action at 24 fps. Build Take 02 and render all its numbered PNGs first. Keep the showcase and take-02 directories beside each other. The breakdown scene loads the painted frames as a relative image sequence.
+
+```sh
+PASS=showcase ./build.sh
+DEMO=shots/003/playblasts/showcase/003-breakdown.blend
+"$BLENDER" -b -Y "$DEMO" --python-exit-code 1 -P scripts/validate_assets.py
+"$BLENDER" -b -Y "$DEMO" -f 1..32
+python3 scripts/playblast.py --showcase
+```
+
+Edit the two keyed Value nodes in the compositor to change wipe timing. The mask uses corner UV distances to the original quad boundaries, before smoothing. The display reduces edge contrast on dense surfaces and omits small details and non-quad caps. The packager checks frame 32 against Take 02 and copies 33–48 directly from the painted preview. If the paint transition ends later, update this handoff too.
+
 ## Reusing the paint
 
 The export command creates `assets/materials/Predawn-05.blend`. Append its materials or node groups into Blender. The eight base materials use local coordinates on rigid props. For deformation, capture PaintRest and PaintBound before skinning as shown in build.py. The separate light group accepts the painted color, the broken normal and an edge strength. The shot file includes UV washes tailored to this pose. For another character or prop paint a new wash to suit the form. See [production notes](docs/production-pipeline.md) for the lighting and compositing controls.
