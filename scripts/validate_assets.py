@@ -132,6 +132,30 @@ for side,part in [('L',left),('R',right)]:
         test_joint(digit+'2.'+side,[part])
 if s.frame_end==48:
     assert s.render.fps_base==1 and s.frame_start==1
+    layers=[wrap,'Bound hem']
+    if s.objects.get('Hearth • stone'):
+        # The revised lining shares the solidified jacket's contact surface.
+        cloth=s.objects[wrap]
+        shell=next(m for m in cloth.modifiers if m.type=='SOLIDIFY')
+        assert shell.show_render and shell.material_offset==1
+        assert cloth.data.materials[1].name=='Under the folded edge'
+        assert s.objects['Hearth • stone'].modifiers['Wok aperture'].object
+        assert s.objects['Vacuum flask'].location.x<s.objects['Enamel mug'].location.x<s.objects['Lid • plank wood'].location.x
+        assert abs(dish.dimensions.x-dish.dimensions.y)<2
+        assert (s.objects['China • blue rim'].matrix_world.translation.xy-s.objects['Stoneware'].matrix_world.translation.xy).length<1
+        assert all(s.objects['Set • '+p].children for p in ('Flask','Mug','Bowl','Chopsticks','Lid','Mantou'))
+        assert len([o for o in s.objects if o.name.startswith('Chopstick')])==3
+        assert len([o for o in s.objects if o.name.startswith('Mantou • pleated')])==3
+        layers.extend(['Jacket • folded front','Back neck • turn under'])
+        contact('Jacket • folded front',left)
+        for a,c in [('Stoneware','Recess • soot'),('Serving plate','Stoneware'),('Lid • plank wood','Recess • soot'),('Bail','Enamel mug')]:
+            contact(a,c)
+        for ob in s.objects:
+            if ob.name.startswith('Tied stem'):
+                assert all(p.co.x>173 and p.co.z>80 for p in ob.data.splines[0].points)
+        assert max(440-.979796*p.z-.2*p.y for p in points(wrap))<403
+    else:
+        layers.append('Jacket • inner return')
     strokes=[]
     waterline=[]
     for frame in range(1,49):
@@ -163,7 +187,7 @@ if s.frame_end==48:
         contact(wrap,left,.5)
         contact('Selvedge',left,.7)
         for sleeve in ('Near sleeve','Turned cuff','Far sleeve'):
-            for cloth in (wrap,'Bound hem','Jacket • inner return'):contact(cloth,sleeve)
+            for cloth in layers:contact(cloth,sleeve)
     travel=[(q-p).length for p,q in zip(waterline,waterline[1:])]
     print('Shaft speed at soup level (pixels/frame in 960 field)',[round(dx,2) for dx in travel])
     if s.timeline_markers.get('Cut on force'):

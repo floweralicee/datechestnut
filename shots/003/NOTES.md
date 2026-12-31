@@ -126,3 +126,13 @@ The doorway placement, patches of paper and bedding seen through the opening are
 The director flagged the mug, flask and chilies in the frontal view, marked the doorway and the gap under the elbow in the reverse view for removal, and asked for a shorter jacket. Review 003-front-v2.png, 003-left-v2.png and 003-right-v3.png in the same local directory. Preserve the originals.
 
 Check the counter depth against panels 006 and 008. In the new front study the enamel mug and floral flask sit at the near right edge, with the wooden lid closer to Mom. The chili braid hangs beside the inner window, outside the frontal crop in this interpretation. Use the uninterrupted plaster wall behind the steam and a clean stove edge beneath the elbow. Check the child's short red jacket against the bent elbow in both profiles. Leave the indigo work coat visible below the red hem. The studies await review. The Blender scene is unchanged.
+
+## Kitchen revision 01 · Keep the original profile
+
+The director requested a single editable room based on Take 02. Keep the side camera and assess the other views only for spatial continuity. The revised Blender file lives in work/kitchen-01. The original take and all three painted studies remain intact. This is a review version.
+
+Replaced the flared foreground plane with a continuous slate top, a circular opening, a round wok and lid, brickwork and a recessed firebox. The two openings face different directions. The cold paper window is in the wall beside the stirring hand. The darker partition looks into the adjoining room. The wall across from the paper window is solid. The chili braid hangs from a peg beside the inner opening. Keep the flask and enamel mug between that partition and the lid. The jar and buns belong at the far end of the counter.
+
+The first depth review caught pepper ties extending over the counter, a bowl crowding the stove ring and a shoulder pad breaking through the red fabric. Refit the ties, move the bowl, bind its blue rim, lower the padding and fold the lining into the jacket. The back hem ends near the elbow and leaves the work coat visible. The far lapel follows the sleeve lift. The feet are planted for this action. The profile face, painterly marks and vapor still favor 003. The adjoining room has only enough geometry to give the opening depth.
+
+Compare the saved camera preview with panel 003 in thumbnail.png and comparison.jpg. Check the full stir in motion.jpg and the MP4. Validate grip, sleeve clearance, the lower edge of the wrap, cookware spacing and the shaft travel from the saved Blender file. The wrist and blade coordinates and projected paddle travel match Take 02 on frames 1–48.

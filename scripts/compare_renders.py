@@ -1,5 +1,6 @@
 """Build review sheets locally. No changes to the reference art or renders."""
 from pathlib import Path
+import sys
 from PIL import Image,ImageDraw,ImageOps,ImageFont
 d=Path(__file__).resolve().parents[1]/'shots/003'
 r=d/'renders'
@@ -15,6 +16,20 @@ def sheet(name,items,width=720):
         shot=ImageOps.contain(Image.open(file).convert('RGB'),(width,h),Image.Resampling.LANCZOS)
         canvas.paste(shot,(x+(width-shot.width)//2,y+30))
     canvas.save(r/(name+'.jpg'),quality=95)
+if sys.argv[1:]==['--kitchen']:
+    r=d/'work/kitchen-01'
+    hero=r/'Shot003-0001.png'
+    board=d/'refs/shot.jpg'
+    prior=d/'playblasts/take-02/frames/0001.png'
+    sheet('comparison',[('003    /    Storyboard',board),('Kitchen    /    Profile',hero),
+                        ('Take 02    /    Previous set',prior),('Kitchen    /    End of push',r/'preview/0048.png')])
+    small=Image.new('L',(640,180))
+    for i,path in enumerate([board,hero]):
+        with Image.open(path) as im:
+            small.paste(im.convert('L').resize((320,180),Image.Resampling.LANCZOS),(320*i,0))
+    small.save(r/'thumbnail.png')
+    sheet('motion',[(f'Frame {i}',r/f'preview/{i:04}.png') for i in (1,8,15,19,23,26,32,37,41,45,47,48)],384)
+    sys.exit(0)
 beauty=d/'build/003.png'
 im=Image.open(beauty).convert('L')
 im.resize((320,180),Image.Resampling.LANCZOS).save(r/'thumbnail.png')
