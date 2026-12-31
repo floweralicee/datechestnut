@@ -70,6 +70,19 @@ python3 scripts/playblast.py --story
 
 The packager holds frames 1 and 9 for eight frames each, then uses the moving render and switches to the original painted frames after 38. If you edit the cut points in Blender, render the full sequence and update the packaging and validation timings. Review `playblasts/story/DateChestnut-003-Storyboard-to-Paint.mp4` and `stages.jpg` locally.
 
+## Five-second storyboard reel
+
+The current edit is `shots/003/playblasts/reel/DateChestnut-003-Storyboard-to-Paint-5s.mp4`. Open `003-reel.blend` in the Video Sequencer to adjust the holds. It links to frames 1 and 9 of the story version and all 48 frames of the original showcase. Keep both sibling frame folders in place. Build those two versions first if needed.
+
+```sh
+PASS=reel ./build.sh
+REEL=shots/003/playblasts/reel/003-reel.blend
+"$BLENDER" -b -Y "$REEL" --python-exit-code 1 -P shots/003/reel.py -a -- --verify
+python3 scripts/playblast.py --reel
+```
+
+The check compares all 120 decoded frames with their sources, including the full duration of both stills. Check frames 36–37 and 72–73 in `reel/beats.jpg` when reviewing the cuts.
+
 ## Reusing the paint
 
 The export command creates `assets/materials/Predawn-05.blend`. Append its materials or node groups into Blender. The eight base materials use local coordinates on rigid props. For deformation, capture PaintRest and PaintBound before skinning as shown in build.py. The separate light group accepts the painted color, the broken normal and an edge strength. The shot file includes UV washes tailored to this pose. For another character or prop paint a new wash to suit the form. See [production notes](docs/production-pipeline.md) for the lighting and compositing controls.

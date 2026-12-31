@@ -108,3 +108,7 @@ The local showcase directory holds the separate compositor scene, movie and revi
 The director asked to start with the storyboard and concept art. The new two-second edit uses the original panel on 1–8 and the second predawn color study on 9–16. The two drawings differ slightly in the profile and grip. Cut cleanly between them to avoid a double image. Keep the staging and timing of Take 02 from frame 17 onward. The moving gray model gives way to the control grid on 22–27 and the painted shot on 32–38, leaving the last push unobstructed. The original showcase remains available.
 
 Review the five stages in playblasts/story/stages.jpg, the cuts in beats.jpg and the full-speed preview in DateChestnut-003-Storyboard-to-Paint.mp4. This version is for review.
+
+## Five-second showcase · Longer holds
+
+The director found the two opening images too brief to read. The new edit holds the storyboard full screen on frames 1–36 and the predawn concept on 37–72. Each gets 1.5 seconds. Frames 73–120 restore the complete clay, grid and paint reveal, including the initial draw back and the accelerating push at the cut. The acting test remains two seconds. The editable sequence and review sheets are in playblasts/reel. Both original cuts remain available.
