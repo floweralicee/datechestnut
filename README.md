@@ -1,6 +1,6 @@
 # A Date and a Chestnut
 
-Shot 003 is a still-frame look-development test in Blender 5.3.1. The integrated frame awaits direction. Motion is on hold.
+Shot 003 is a still-frame look-development test in Blender 5.3.1. The director requested a two-second acting test using Still 05. The playblast awaits review.
 
 ## Rebuild
 
@@ -22,6 +22,23 @@ python3 scripts/board_check.py
 The default review is 960 × 540. SIZE is a percentage of 1920 × 1080. Clay and kitchen renders go to `shots/003/renders`. The comparison requires private `refs/shot.jpg`, `refs/key.png` and `renders/still-04/003.png` or `renders/blockout.png`. The hand comparison also uses neutral views in `renders/still-04/pose`. The overlay uses the storyboard and the local fourth still. The builder itself consumes no film images. The original build is recoverable at d64a02c.
 
 Open `shots/003/build/003.blend` and use F12 for the lit still. Solid mode only shows material swatches. For the arms select `Mother • FK` in collection 06b, toggle viewport overlays with Shift Alt Z and enter Pose Mode with Ctrl Tab. Rotate `Hand.R` for the paddle or `Forearm.L` for the near cuff. The grip empties set the bind alignment. Use the bones for pose changes. Use Save As under `shots/003/work` before hand edits. The build directory is replaced on rebuild. Review copies of the still and packed scene live in `shots/003/renders/still-05`. Earlier looks are archived under `still-01` through `still-04`. See `renders/staging.jpg`, `renders/hands.jpg` and `renders/revision.jpg` locally for the comparison. The private painting.jpg sheet compares the second color study and the Blender result if the study is available.
+
+## Two-second motion test
+
+Open the private `shots/003/playblasts/take-01/DateChestnut-003-2s.mp4` to review the action. The companion `003-stir.blend` contains the editable keys. Save any manual changes under `shots/003/work` before rebuilding. The commands below replace generated take-01 files.
+
+```sh
+PASS=acting ./build.sh
+TAKE=shots/003/playblasts/take-01/003-stir.blend
+"$BLENDER" -b -Y "$TAKE" --python-exit-code 1 -P scripts/validate_assets.py
+POSE_FRAME=22 "$BLENDER" -b -Y "$TAKE" --python-exit-code 1 -P scripts/study_pose.py
+"$BLENDER" -b -Y "$TAKE" -f 1,19,22,37,48
+# Inspect these poses before generating the remaining preview frames.
+"$BLENDER" -b -Y "$TAKE" -f 2..18,20..21,23..36,38..47
+python3 scripts/playblast.py
+```
+
+The acting build starts from the local packed Still 05. On a clean checkout first run the still build, then use `STILL=shots/003/build/003.blend PASS=acting ./build.sh`. FFmpeg and FFprobe are needed for the review movie. The private storyboard is optional for the grayscale sheet.
 
 ## Reusing the paint
 

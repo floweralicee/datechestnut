@@ -10,7 +10,8 @@ assert not b.data.libraries
 assert all(i.packed_file for i in b.data.images if i.source=='FILE' and i.users)
 print('PACKED',[(i.name,len(i.packed_files)) for i in b.data.images if i.source=='FILE'])
 print('OBJECTS',len(s.objects),'MATERIALS',len(b.data.materials))
-assert s.camera and s.render.fps==24 and s.frame_end==1
+assert s.camera and s.render.fps==24 and s.frame_end in (1,48)
+s.frame_set(1)
 deps=b.context.evaluated_depsgraph_get()
 def points(prefix):
     for o in s.objects:
@@ -111,6 +112,32 @@ test_joint('Forearm.L',['Near sleeve','Turned cuff',left])
 for side,part in [('L',left),('R',right)]:
     for digit in ['Thumb','Index','Middle','Ring','Little']:
         test_joint(digit+'2.'+side,[part])
+if s.frame_end==48:
+    assert s.render.fps_base==1 and s.frame_start==1
+    strokes=[]
+    for frame in range(1,49):
+        s.frame_set(frame)
+        paddle,vertices=surface('Stirring paddle')
+        low=min(vertices,key=lambda pt:pt.z)
+        wrist=rig.pose.bones['Hand.R'].head
+        print('STIR',frame,*[round(x,3) for x in (*low,*wrist)],flush=True)
+        strokes.append(tuple(low))
+        assert bottom<low.z<rim-5
+        assert max(((p.x-dish.location.x)/dish.dimensions.x)**2+
+                   ((p.y-dish.location.y)/dish.dimensions.y)**2
+                   for p in vertices if p.z<rim+10)<.47**2
+        assert not paddle.overlap(surface('Cast iron wok')[0])
+        for side in 'RL':
+            for stem in ('UpperArm','Forearm'):
+                pb=rig.pose.bones[stem+'.'+side]
+                assert abs((pb.tail-pb.head).length-pb.bone.length)<.001
+        contact('Stirring paddle',right,.3)
+        contact(wrap,left,.5)
+        contact('Selvedge',left,.7)
+        for sleeve in ('Near sleeve','Turned cuff','Far sleeve'):
+            for cloth in (wrap,'Bound hem','Jacket • inner return'):contact(cloth,sleeve)
+    print('Motion checked',len(strokes), 'blade extremes',[(min(a),max(a)) for a in zip(*strokes)])
+    s.frame_set(1)
 if os.getenv('ANGLES'):
     s.render.use_compositing=False
     s.render.resolution_x=660

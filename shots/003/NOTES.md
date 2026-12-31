@@ -1,6 +1,6 @@
 # 003 · Predawn
 
-**Review status** — Still 05, awaiting review. Still 01 was rejected as too three-dimensional. The old provisional loop survives in the original checkout, the two original commits and the local blockout copy. This build contains a single posed frame at 24 fps.
+**Review status** — Take 01, two-second motion trial for review. Still 01 was rejected as too three-dimensional. The old provisional loop survives in the original checkout, the two original commits and the local blockout copy. The original Still 05 remains unchanged. The motion test is a separate Blender file.
 
 The board places the cooking action low, leaving the arc of her back and wedge of space between the bowed head and paddle. The far hand stirs. The near hand keeps the shawl closed. Keep the glass free around her eyes, nose and jaw. The lid is closest. Maintain clear air between the bail and the chopsticks. The lit wall, iron rim and pale millet should lead toward the hand.
 
@@ -66,3 +66,13 @@ The director asked for the painting treatment in Blender. Keep the bowed profile
 The first light test shifted the window from blue to silver but left the skin orange. Cooler shadow washes and a small reflection under the chin restored the value separation. The initial steam had a sharp bend. Overlapping low mist and fine curls give the vapor a broader shape between the pot and sill. Softened the radiating folds and the mended elbow. The full-size check exposed a slit beside the placket and a loose thermos bail. Added the dark inner facing and extended the wire behind the flask.
 
 The carried surface coordinates and UVs remain unchanged in the wrist, forearm and digit tests. The paint mask selects the figure separately from the room. The exact silhouette, directional glints and steam are designed for this shot. Screen filtering and hand accents still need playback checks once motion is approved. See renders/still-05/painting.jpg for the comparison with the local study and staging.jpg for the storyboard overlay.
+
+## Take 01 · A single stir
+
+The director requested a two-second test. The earlier cut features a different action with the lid. For this pass use the current board, exactly 48 frames at 24 fps and the Still 05 camera. Keep the gaze lowered, the left hand pinching the jacket and the wrist loose around the paddle. The head follows the lean with a short delay. No hair adjustment, dates or chestnuts yet.
+
+At the first extended reach the far sleeve broke through the jacket and the near elbow patch repeated on the far arm. The first cloth lift was too high. Compress the wash coordinates on the hidden sleeve, reduce the reach and let the wrist finish the arc. The far hem lifts in response. The dark lining is an independent camera-facing piece and can be seen separately off axis. Check it before any camera change.
+
+The blade reaches the far side in depth on 15, turns leftmost on 22 and passes nearest the camera on 38. The hand and paddle share the same bone rotation. The arm channels are FK after solving the two-link reach. The left fingers stay closed. Steam uses mesh shape keys and moving texture coordinates. The wake uses keyed crescent highlights at the shaft. If you change the wrist path, update the wake and far hem timing too.
+
+Review playblasts/take-01/003-stir.blend and the accompanying MP4. The neutral frame 22 checks live in pose-22. Review the grip in contact.jpg and the silhouette in values.jpg. This is a silent playblast for the locked shot. Keep the full production render on hold.

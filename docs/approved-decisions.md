@@ -14,7 +14,7 @@ Use a real editable 3D set, local renders and a reproducible build. Retain the b
 
 ## Awaiting approval
 
-Still 05 awaits visual review. Approval of the frame unlocks only a small acting test at 24 fps. Review the original animatic for the cut length before setting timing. Final rendering requires separate approval.
+The director authorized a short motion trial on Still 05 and specified two seconds. Take 01 runs from 1 through 48 at 24 fps. Check the end at 48 in place of 55. The earlier animatic cuts use different staging. This timing follows the director’s latest instruction. The acting test awaits review. Final rendering requires separate approval.
 
 ## Change log policy
 

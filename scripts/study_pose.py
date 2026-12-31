@@ -3,7 +3,10 @@ from pathlib import Path
 import bpy as b, os
 from mathutils import Vector
 s=b.context.scene
-folder=Path(b.data.filepath).parent/'pose'
+frame=int(os.getenv('POSE_FRAME','1'))
+assert s.frame_start<=frame<=s.frame_end
+s.frame_set(frame)
+folder=Path(b.data.filepath).parent/('pose' if s.frame_end==1 else f'pose-{frame:02}')
 folder.mkdir(parents=True,exist_ok=True)
 s.render.use_compositing=False
 s.render.engine='CYCLES'
@@ -28,11 +31,15 @@ for o in s.objects:
     idx=0
     if o.name.startswith(('Ear','Neck','Mother |','Grip','Wrist','Thumb','Holding','Gathering','L hand','R hand','Nail','Hand.')):idx=1
     if o.name.startswith('Stirring'):idx=2
-    if o.name.startswith(('Shawl','Selvedge','Bound','Pinch')):idx=3
+    if o.name.startswith(('Shawl','Selvedge','Bound','Pinch','Jacket • inner return')):idx=3
     if o.name.startswith(('Temple','Fringe','Bob','Cut fringe','Headband','Upswept','Flyaway')):idx=4
     o.data.materials[0]=mats[idx]
 def angle(n,center,direction,span):
     cam=s.camera
+    if s.frame_end>1 and n in ('grip','back-of-hand'):
+        rig=s.objects['Mother • FK']
+        hand=rig.pose.bones['Hand.R']
+        center=rig.matrix_world@hand.matrix@hand.bone.matrix_local.inverted()@Vector(center)
     cam.data.ortho_scale=span
     cam.location=Vector(center)+Vector(direction).normalized()*1450
     cam.rotation_euler=(Vector(center)-cam.location).to_track_quat('-Z','Y').to_euler()
