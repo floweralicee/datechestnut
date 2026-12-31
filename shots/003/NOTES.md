@@ -120,3 +120,9 @@ The director requested three painted views of the same moment before further Ble
 Panel 003 establishes the left profile, 004 the bowed face, 006 the overhead arrangement and 008 the view from behind. From the front, her right hand stirs on screen left and her left hand holds the red jacket on screen right. The lid, mug and flask are at her left end of the counter. The buns, small bowl, chopsticks and cold paper window are at her right end. The interior opening faces the sleeping room across the stove. The view from her right looks back from the window toward the dim end of the room.
 
 The doorway placement, patches of paper and bedding seen through the opening are proposals for surfaces outside panel 003. The paintings differ in the mug handle orientation, the spacing of the crockery and the apparent paddle width. Resolve the exact placements from the boards before building. Keep the restrained steam, blue window light and small pool of warmth in the porridge.
+
+### Kitchen concepts · Director corrections
+
+The director flagged the mug, flask and chilies in the frontal view, marked the doorway and the gap under the elbow in the reverse view for removal, and asked for a shorter jacket. Review 003-front-v2.png, 003-left-v2.png and 003-right-v3.png in the same local directory. Preserve the originals.
+
+Check the counter depth against panels 006 and 008. In the new front study the enamel mug and floral flask sit at the near right edge, with the wooden lid closer to Mom. The chili braid hangs beside the inner window, outside the frontal crop in this interpretation. Use the uninterrupted plaster wall behind the steam and a clean stove edge beneath the elbow. Check the child's short red jacket against the bent elbow in both profiles. Leave the indigo work coat visible below the red hem. The studies await review. The Blender scene is unchanged.
