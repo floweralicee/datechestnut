@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
-if [ "${PASS:-}" = kitchen ]; then
+if [ "${PASS:-}" = kitchen ] || [ "${PASS:-}" = kitchen2 ]; then
     exec "${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}" -b -t 6 --factory-startup -Y shots/003/playblasts/take-02/003-stir.blend --python-exit-code 1 -P shots/003/kitchen_revision.py
 fi
 if [ "${PASS:-}" = reel ]; then

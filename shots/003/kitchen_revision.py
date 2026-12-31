@@ -1,13 +1,14 @@
 """Extend the packed Take 02 set. All changes happen in a new shot version."""
 import bpy as b
-import math, random
+import math, random, os
 from math import sin,cos,tau,pi
 from mathutils import Vector,Matrix
 from pathlib import Path
 s=b.context.scene
 s.frame_set(1)
 shot=Path(__file__).resolve().parent
-dest=shot/'work/kitchen-01'
+revision2=os.getenv('PASS')=='kitchen2'
+dest=shot/'work'/('kitchen-02' if revision2 else 'kitchen-01')
 dest.mkdir(exist_ok=True,parents=True)
 assert Path(b.data.filepath).name=='003-stir.blend'
 get=s.objects.__getitem__
@@ -415,4 +416,8 @@ for area in b.context.screen.areas:
         v.region_3d.view_perspective='CAMERA'
         v.overlay.show_overlays=False
         v.shading.color_type='MATERIAL'
-b.ops.wm.save_as_mainfile(filepath=str(dest/'DateChestnut-003-Kitchen.blend'))
+if revision2:
+    script=shot/'jacket_grip.py'
+    exec(compile(script.read_text(),str(script),'exec'))
+filename='DateChestnut-003-Kitchen-v2.blend' if revision2 else 'DateChestnut-003-Kitchen.blend'
+b.ops.wm.save_as_mainfile(filepath=str(dest/filename))

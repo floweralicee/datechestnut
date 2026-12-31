@@ -16,13 +16,16 @@ def sheet(name,items,width=720):
         shot=ImageOps.contain(Image.open(file).convert('RGB'),(width,h),Image.Resampling.LANCZOS)
         canvas.paste(shot,(x+(width-shot.width)//2,y+30))
     canvas.save(r/(name+'.jpg'),quality=95)
-if sys.argv[1:]==['--kitchen']:
-    r=d/'work/kitchen-01'
+if sys.argv[1:] in (['--kitchen'],['--kitchen2']):
+    revised=sys.argv[1]=='--kitchen2'
+    r=d/'work'/('kitchen-02' if revised else 'kitchen-01')
     hero=r/'Shot003-0001.png'
     board=d/'refs/shot.jpg'
     prior=d/'playblasts/take-02/frames/0001.png'
+    if revised:prior=d/'work/kitchen-01/Shot003-0001.png'
+    prior_label='Kitchen 01    /    Previous set' if revised else 'Take 02    /    Previous set'
     sheet('comparison',[('003    /    Storyboard',board),('Kitchen    /    Profile',hero),
-                        ('Take 02    /    Previous set',prior),('Kitchen    /    End of push',r/'preview/0048.png')])
+                        (prior_label,prior),('Kitchen    /    End of push',r/'preview/0048.png')])
     small=Image.new('L',(640,180))
     for i,path in enumerate([board,hero]):
         with Image.open(path) as im:

@@ -2,9 +2,9 @@
 
 Shot 003 is a two-second acting study in Blender 5.3.1 built from Still 05. The kitchen revision builds on the packed Take 02 and keeps its profile camera.
 
-## Kitchen revision 01
+## Kitchen revision 02
 
-Open `shots/003/work/kitchen-01/DateChestnut-003-Kitchen.blend`. F12 renders the painted view. The solid viewport is set up for posing. The camera-side wall, ceiling, lights, steam and fine brush marks are hidden in the viewport for inspection. Use the Outliner to show them. Collection 14 contains the removable wall and roof. The orthographic shot camera clips past that wall. When moving the camera into the room, lower its near clipping distance first.
+Open `shots/003/work/kitchen-02/DateChestnut-003-Kitchen-v2.blend`. F12 renders the painted view. The solid viewport is set up for posing. The camera-side wall, ceiling, lights, steam and fine brush marks are hidden in the viewport for inspection. Use the Outliner to show them. Collection 14 contains the removable wall and roof. The orthographic shot camera clips past that wall. When moving the camera into the room, lower its near clipping distance first.
 
 The six empties starting with `Set •` move the dishes, mug, jar, flask and lid with their details. The stove socket is a hidden cutter. The grip and stir remain editable on Mother • FK. The legs are a planted stance for this shot. The handheld props and painted highlights still favor the profile view.
 
@@ -12,17 +12,19 @@ Create a new copy under work before making manual edits. Rebuilding replaces the
 
 ```sh
 export BLENDER="/Applications/Blender.app/Contents/MacOS/Blender"
-PASS=kitchen ./build.sh
-DIR=shots/003/work/kitchen-01
-FILE="$DIR/DateChestnut-003-Kitchen.blend"
+PASS=kitchen2 ./build.sh
+DIR=shots/003/work/kitchen-02
+FILE="$DIR/DateChestnut-003-Kitchen-v2.blend"
 "$BLENDER" -b -Y "$FILE" --python-exit-code 1 -P scripts/validate_assets.py
-POSE_FRAME=1 "$BLENDER" -b -Y "$FILE" --python-exit-code 1 -P scripts/study_pose.py
+for frame in 1 48; do
+    POSE_FRAME="$frame" "$BLENDER" -b -Y "$FILE" --python-exit-code 1 -P scripts/study_pose.py
+done
 "$BLENDER" -b -Y "$FILE" -o "$PWD/$DIR/Shot003-" -f 1 --python-expr 'import bpy as b; s=b.context.scene; s.cycles.samples=4; s.render.resolution_percentage=35' -o "$PWD/$DIR/preview/" -a
-ffmpeg -framerate 24 -start_number 1 -i "$DIR/preview/%04d.png" -frames:v 48 -an -c:v libx264 -crf 15 -vf scale=out_color_matrix=bt709,format=yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart "$DIR/DateChestnut-003-Kitchen.mp4"
-python3 scripts/compare_renders.py --kitchen
+ffmpeg -framerate 24 -start_number 1 -i "$DIR/preview/%04d.png" -frames:v 48 -an -c:v libx264 -crf 15 -vf scale=out_color_matrix=bt709,format=yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart "$DIR/DateChestnut-003-Kitchen-v2.mp4"
+python3 scripts/compare_renders.py --kitchen2
 ```
 
-The comparison uses the private shot.jpg and the first Take 02 PNG. The preview command runs at 672 × 378. Saved camera stills default to 960 × 540.
+The comparison uses the private shot.jpg and the first Kitchen 01 PNG. The previous room remains available via `PASS=kitchen ./build.sh`. Revision 02 refits the left arm and sleeve and uses a tapered inner window in collection 15 to match the board from the fixed camera. The preview command runs at 672 × 378. Saved camera stills default to 960 × 540.
 
 ## Rebuild
 

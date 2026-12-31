@@ -59,3 +59,8 @@ angle('above',(585,-56,109),(-.1,-.3,1),470)
 angle('grip',(464,0,73),(-.33,-1,.48),135)
 angle('back-of-hand',(465,0,74),(-.5,1,.28),137)
 angle('wrap',(592,-166,124),(-.67,-1,.1),178)
+if s.get('Kitchen revision',0)>=2:
+    # A cutaway lets us see the thumb and the inside of the wrist without
+    # moving the figure or persisting another camera in the scene.
+    s.camera.data.clip_start=1396
+    angle('inside-grip',(585,-142,107),(-.9,1,.14),155)

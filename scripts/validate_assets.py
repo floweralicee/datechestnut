@@ -60,6 +60,41 @@ for stem in ('UpperArm','Forearm'):
     assert abs(lengths[0]-lengths[1])<.001
 # Measure bends in a shared space. Bone-local vectors have different bases.
 from math import degrees
+def on_board(p):
+    uv=project(s,s.camera,p)
+    return Vector((960*uv.x,540*(1-uv.y)))
+
+def check_gather():
+    # A valid pinch can still hide a severely flexed wrist in profile.
+    arm=rig.pose.bones['Forearm.L']
+    hand=rig.pose.bones['Hand.L']
+    a,w,k=[rig.matrix_world@p for p in (arm.head,hand.head,hand.tail)]
+    bend=degrees((w-a).angle(k-w))
+    elbow,wrist,knuckle=map(on_board,(a,w,k))
+    profile=degrees((wrist-elbow).angle(knuckle-wrist))
+    assert bend<23 and profile<23,('Jacket wrist',s.frame_current,bend,profile)
+    assert elbow.y>wrist.y>knuckle.y and elbow.x>wrist.x>knuckle.x
+    if s.frame_current==1:
+        print('Jacket wrist in space / on board',round(bend,1),round(profile,1))
+
+def check_partition():
+    # Measure the screen span of each rail separately. A wide bounding
+    # box for the whole group can conceal posts stacked end-on.
+    rails=[o for o in s.objects if o.name.startswith('Pass-through • rail')]
+    posts=[o for o in s.objects if o.name.startswith('Pass-through • stile')]
+    assert len(rails)==len(posts)==4
+    centers=sorted(on_board(o.matrix_world.translation).x for o in posts)
+    assert all(b-a>38 for a,b in zip(centers,centers[1:])),centers
+    for rail in rails:
+        p=[on_board(rail.matrix_world@v.co) for v in rail.data.vertices]
+        start,end=min(p,key=lambda v:v.x),max(p,key=lambda v:v.x)
+        assert start.x<0 and 170<end.x<190 and start.y<end.y,(rail.name,start,end)
+    print('Interior posts in board space',centers)
+
+revised=s.get('Kitchen revision',0)>=2
+if revised:
+    check_partition()
+    check_gather()
 for side in 'RL':
     forearm=rig.data.bones['Forearm.'+side]
     hand=rig.data.bones['Hand.'+side]
@@ -160,6 +195,7 @@ if s.frame_end==48:
     waterline=[]
     for frame in range(1,49):
         s.frame_set(frame)
+        if revised:check_gather()
         paddle,vertices=surface('Stirring paddle')
         low=min(vertices,key=lambda pt:pt.z)
         wrist=rig.pose.bones['Hand.R'].head

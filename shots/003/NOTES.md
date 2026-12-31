@@ -136,3 +136,13 @@ Replaced the flared foreground plane with a continuous slate top, a circular ope
 The first depth review caught pepper ties extending over the counter, a bowl crowding the stove ring and a shoulder pad breaking through the red fabric. Refit the ties, move the bowl, bind its blue rim, lower the padding and fold the lining into the jacket. The back hem ends near the elbow and leaves the work coat visible. The far lapel follows the sleeve lift. The feet are planted for this action. The profile face, painterly marks and vapor still favor 003. The adjoining room has only enough geometry to give the opening depth.
 
 Compare the saved camera preview with panel 003 in thumbnail.png and comparison.jpg. Check the full stir in motion.jpg and the MP4. Validate grip, sleeve clearance, the lower edge of the wrap, cookware spacing and the shaft travel from the saved Blender file. The wrist and blade coordinates and projected paddle travel match Take 02 on frames 1–48.
+
+## Kitchen revision 02 · Left jacket grip and interior window
+
+The director flagged the bend in the left hand holding the jacket and the broken-looking frame at picture left. The old grip touched the cloth but the angle between the forearm and the hand was 51° in space and 62° in profile. The cuff hid the heel of the palm. The interior window faced across the kitchen and its rails projected almost end-on.
+
+Keep the fingertips on the same fold. Lower the elbow, reposition the shoulder joint inside the padded coat and refit the sleeve and cuff around the new forearm. The first try pinched the wrist in the reverse view. The next left a hook under the palm. Keep both studies locally under work/kitchen-02. The current pose measures 18° in space and 17° in profile. Preserve the right arm keys, paddle, window light and 48-frame timing.
+
+The inner opening now has a tapered frame to give its rails the board's perspective in the orthographic view. The taper is part of the mesh and will be visible from elsewhere in the room. Leave the rear paper lattice and camera in place. Verify that the posts stay apart, the rails meet the corner by the chilies and the worktop reaches the wall below the sill.
+
+Review the neutral wrist from the camera, front and inside the grip. Check the edge of the jacket between thumb and fingers at the start and on the push. Check wrist angle in both spaces on every frame alongside the contact, reach and paddle tests. Review the painted profile at small size against panel 003. This remains an acting preview.
